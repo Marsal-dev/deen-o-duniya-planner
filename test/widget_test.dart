@@ -14,7 +14,7 @@ void main() {
     await tester.pumpWidget(
       ChangeNotifierProvider.value(
         value: settings,
-        child: DeenODuniyaApp(initialSettings: settings),
+        child: const DeenODuniyaApp(),
       ),
     );
 
@@ -27,7 +27,7 @@ void main() {
     await tester.pumpWidget(
       ChangeNotifierProvider.value(
         value: settings,
-        child: DeenODuniyaApp(initialSettings: settings),
+        child: const DeenODuniyaApp(),
       ),
     );
 

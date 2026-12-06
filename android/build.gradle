@@ -25,3 +25,12 @@ subprojects {
         project.evaluationDependsOn(':app')
     }
 }
+
+// Force NDK version for all Android projects
+gradle.projectsEvaluated {
+    subprojects {
+        if (project.plugins.hasPlugin('com.android.library') || project.plugins.hasPlugin('com.android.application')) {
+            project.android.ndkVersion = "27.0.12077973"
+        }
+    }
+}

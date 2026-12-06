@@ -1,4 +1,4 @@
-package com.deenoduniya.planner
+package com.deenoduniya.deen_o_duniya_planner
 
 import android.os.Bundle
 import io.flutter.embedding.android.FlutterActivity

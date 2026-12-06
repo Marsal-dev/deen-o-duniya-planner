@@ -40,7 +40,7 @@ android {
     sourceSets {
         main {
             java {
-                srcDirs '../java/src/main/java'
+                srcDirs 'java/src/main/java'
             }
         }
     }

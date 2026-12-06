@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../../models/app_settings.dart';
 import '../../utils/constants.dart';
 
@@ -370,97 +369,94 @@ class AppTheme {
     final baseColor = isDark ? Colors.white : AppConstants.primaryGreenDark;
     final secondaryColor = isDark ? Colors.white70 : AppConstants.primaryGreenDark.withValues(alpha: 0.7);
 
-    // Try to use Urdu fonts if language is Urdu
-    String? fontFamily;
-    if (settings.languageCode == 'ur') {
-      fontFamily = 'JameelNoori';
-    }
-
-    return GoogleFonts.notoSansTextTheme(theme.textTheme).apply(
-      fontFamily: fontFamily,
+    // Use Material 3 default text theme with custom scaling
+    // Urdu fonts can be added later via font assets if needed
+    final textTheme = theme.textTheme.apply(
       bodyColor: baseColor,
       displayColor: baseColor,
-    ).copyWith(
-      displayLarge: GoogleFonts.notoSans(
+    );
+
+    return textTheme.copyWith(
+      displayLarge: textTheme.displayLarge?.copyWith(
         fontSize: 57 * settings.fontScale,
         fontWeight: FontWeight.w400,
         color: baseColor,
         letterSpacing: -0.25,
       ),
-      displayMedium: GoogleFonts.notoSans(
+      displayMedium: textTheme.displayMedium?.copyWith(
         fontSize: 45 * settings.fontScale,
         fontWeight: FontWeight.w400,
         color: baseColor,
       ),
-      displaySmall: GoogleFonts.notoSans(
+      displaySmall: textTheme.displaySmall?.copyWith(
         fontSize: 36 * settings.fontScale,
         fontWeight: FontWeight.w400,
         color: baseColor,
       ),
-      headlineLarge: GoogleFonts.notoSans(
+      headlineLarge: textTheme.headlineLarge?.copyWith(
         fontSize: 32 * settings.fontScale,
         fontWeight: FontWeight.w600,
         color: baseColor,
       ),
-      headlineMedium: GoogleFonts.notoSans(
+      headlineMedium: textTheme.headlineMedium?.copyWith(
         fontSize: 28 * settings.fontScale,
         fontWeight: FontWeight.w600,
         color: baseColor,
       ),
-      headlineSmall: GoogleFonts.notoSans(
+      headlineSmall: textTheme.headlineSmall?.copyWith(
         fontSize: 24 * settings.fontScale,
         fontWeight: FontWeight.w600,
         color: baseColor,
       ),
-      titleLarge: GoogleFonts.notoSans(
+      titleLarge: textTheme.titleLarge?.copyWith(
         fontSize: 22 * settings.fontScale,
         fontWeight: FontWeight.w600,
         color: baseColor,
         letterSpacing: 0,
       ),
-      titleMedium: GoogleFonts.notoSans(
+      titleMedium: textTheme.titleMedium?.copyWith(
         fontSize: 16 * settings.fontScale,
         fontWeight: FontWeight.w500,
         color: baseColor,
         letterSpacing: 0.15,
       ),
-      titleSmall: GoogleFonts.notoSans(
+      titleSmall: textTheme.titleSmall?.copyWith(
         fontSize: 14 * settings.fontScale,
         fontWeight: FontWeight.w500,
         color: baseColor,
         letterSpacing: 0.1,
       ),
-      bodyLarge: GoogleFonts.notoSans(
+      bodyLarge: textTheme.bodyLarge?.copyWith(
         fontSize: 16 * settings.fontScale,
         fontWeight: FontWeight.w400,
         color: baseColor,
         letterSpacing: 0.5,
       ),
-      bodyMedium: GoogleFonts.notoSans(
+      bodyMedium: textTheme.bodyMedium?.copyWith(
         fontSize: 14 * settings.fontScale,
         fontWeight: FontWeight.w400,
         color: secondaryColor,
         letterSpacing: 0.25,
       ),
-      bodySmall: GoogleFonts.notoSans(
+      bodySmall: textTheme.bodySmall?.copyWith(
         fontSize: 12 * settings.fontScale,
         fontWeight: FontWeight.w400,
         color: secondaryColor,
         letterSpacing: 0.4,
       ),
-      labelLarge: GoogleFonts.notoSans(
+      labelLarge: textTheme.labelLarge?.copyWith(
         fontSize: 14 * settings.fontScale,
         fontWeight: FontWeight.w600,
         color: baseColor,
         letterSpacing: 0.1,
       ),
-      labelMedium: GoogleFonts.notoSans(
+      labelMedium: textTheme.labelMedium?.copyWith(
         fontSize: 12 * settings.fontScale,
         fontWeight: FontWeight.w500,
         color: secondaryColor,
         letterSpacing: 0.5,
       ),
-      labelSmall: GoogleFonts.notoSans(
+      labelSmall: textTheme.labelSmall?.copyWith(
         fontSize: 11 * settings.fontScale,
         fontWeight: FontWeight.w500,
         color: secondaryColor,

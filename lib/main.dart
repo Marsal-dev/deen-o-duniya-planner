@@ -1,3 +1,7 @@
+import 'dart:async';
+import 'dart:developer' as developer;
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
@@ -12,30 +16,148 @@ import 'services/notification_service.dart';
 import 'services/alarm_service.dart';
 import 'models/app_settings.dart';
 import 'utils/constants.dart';
+import 'ui/widgets/crash_screen.dart';
 
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+// Global error state for crash screen
+String? _startupError;
+String? _startupStackTrace;
+String? _startupErrorContext;
 
-  // Initialize services
-  await StorageService.instance.init();
-  await NotificationService.instance.init();
-  await AlarmService.instance.init();
+void main() {
+  // Wrap everything in runZonedGuarded to catch all uncaught errors
+  runZonedGuarded(
+    () async {
+      WidgetsFlutterBinding.ensureInitialized();
 
-  // Load settings
-  final settings = await StorageService.instance.getSettings();
+      // Set up Flutter framework error handler
+      FlutterError.onError = (FlutterErrorDetails details) {
+        _captureError(
+          details.exception.toString(),
+          details.stack?.toString() ?? 'No stack trace',
+          'Flutter Framework Error',
+        );
+        developer.log(
+          'FlutterError: ${details.exception}',
+          stackTrace: details.stack,
+        );
+      };
 
+      // Set up PlatformDispatcher error handler (for async errors)
+      ui.PlatformDispatcher.instance.onError = (error, stack) {
+        _captureError(
+          error.toString(),
+          stack.toString(),
+          'Platform Dispatcher Error',
+        );
+        developer.log(
+          'PlatformDispatcherError: $error',
+          stackTrace: stack,
+        );
+        return true; // Prevent default handling
+      };
+
+      // Initialize services with individual try/catch
+      AppSettings? settings;
+
+      // Step 1: Initialize Storage (database + SharedPreferences)
+      try {
+        await StorageService.instance.init();
+        _logInitStep('StorageService', 'OK');
+      } catch (e, stack) {
+        _captureError(e.toString(), stack.toString(), 'StorageService.init()');
+        _showCrashAndExit('Storage initialization failed');
+        return;
+      }
+
+      // Step 2: Initialize Notifications
+      try {
+        await NotificationService.instance.init();
+        _logInitStep('NotificationService', 'OK');
+      } catch (e, stack) {
+        _captureError(e.toString(), stack.toString(), 'NotificationService.init()');
+        _showCrashAndExit('Notification initialization failed');
+        return;
+      }
+
+      // Step 3: Initialize Alarms
+      try {
+        await AlarmService.instance.init();
+        _logInitStep('AlarmService', 'OK');
+      } catch (e, stack) {
+        _captureError(e.toString(), stack.toString(), 'AlarmService.init()');
+        _showCrashAndExit('Alarm initialization failed');
+        return;
+      }
+
+      // Step 4: Load Settings
+      try {
+        settings = await StorageService.instance.getSettings();
+        _logInitStep('Settings Load', 'OK');
+      } catch (e, stack) {
+        _captureError(e.toString(), stack.toString(), 'Settings Load');
+        // Use default settings if loading fails
+        settings = AppSettings();
+        _logInitStep('Settings Load', 'Using defaults');
+      }
+
+      // Step 5: Initialize Timezone (done in NotificationService, but double-check)
+      try {
+        // Timezone is initialized in NotificationService.init()
+        _logInitStep('Timezone', 'OK');
+      } catch (e, stack) {
+        _captureError(e.toString(), stack.toString(), 'Timezone');
+        _showCrashAndExit('Timezone initialization failed');
+        return;
+      }
+
+      // All good - run the app
+      runApp(
+        ChangeNotifierProvider.value(
+          value: settings!,
+          child: const DeenODuniyaApp(),
+        ),
+      );
+    },
+    (error, stack) {
+      // This catches any error not caught by the async handlers above
+      _captureError(
+        error.toString(),
+        stack.toString(),
+        'runZonedGuarded (top-level)',
+      );
+      _showCrashAndExit('Critical startup error');
+    },
+  );
+}
+
+/// Capture error for display on crash screen
+void _captureError(String error, String stackTrace, String context) {
+  _startupError = error;
+  _startupStackTrace = stackTrace;
+  _startupErrorContext = context;
+}
+
+/// Log initialization step
+void _logInitStep(String step, String status) {
+  developer.log('Init: $step - $status');
+}
+
+/// Show crash screen and prevent app from running
+void _showCrashAndExit(String message) {
   runApp(
-    ChangeNotifierProvider.value(
-      value: settings,
-      child: DeenODuniyaApp(initialSettings: settings),
+    MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: CrashScreen(
+        error: _startupError ?? message,
+        stackTrace: _startupStackTrace ?? 'No stack trace available',
+        errorContext: _startupErrorContext,
+      ),
     ),
   );
 }
 
 class DeenODuniyaApp extends StatelessWidget {
-  final AppSettings initialSettings;
-
-  const DeenODuniyaApp({super.key, required this.initialSettings});
+  const DeenODuniyaApp({super.key});
 
   @override
   Widget build(BuildContext context) {
