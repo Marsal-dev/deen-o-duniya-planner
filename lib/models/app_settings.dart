@@ -15,6 +15,13 @@ class AppSettings extends ChangeNotifier {
   double _fontScale = AppConstants.defaultFontScale;
   double get fontScale => _fontScale;
 
+  // Font family for Arabic/Quran text
+  String _arabicFontFamily = 'Amiri';
+  String get arabicFontFamily => _arabicFontFamily;
+
+  String _quranFontFamily = 'KFGQPC';
+  String get quranFontFamily => _quranFontFamily;
+
   // Prayer calculation
   String _calculationMethod = AppConstants.defaultCalculationMethod;
   String get calculationMethod => _calculationMethod;
@@ -78,6 +85,8 @@ class AppSettings extends ChangeNotifier {
     _locale = Locale(prefs.getString('languageCode') ?? 'en');
     _languageCode = prefs.getString('languageCode') ?? 'en';
     _fontScale = prefs.getDouble('fontScale') ?? AppConstants.defaultFontScale;
+    _arabicFontFamily = prefs.getString('arabicFontFamily') ?? 'Amiri';
+    _quranFontFamily = prefs.getString('quranFontFamily') ?? 'KFGQPC';
     _calculationMethod = prefs.getString('calculationMethod') ?? AppConstants.defaultCalculationMethod;
     _asrMethod = prefs.getString('asrMethod') ?? AppConstants.defaultAsrMethod;
     _latitude = prefs.getDouble('latitude') ?? 24.8607;
@@ -229,6 +238,20 @@ class AppSettings extends ChangeNotifier {
     _lastBackupPath = path;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('lastBackupPath', path);
+    notifyListeners();
+  }
+
+  Future<void> setArabicFontFamily(String family) async {
+    _arabicFontFamily = family;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('arabicFontFamily', family);
+    notifyListeners();
+  }
+
+  Future<void> setQuranFontFamily(String family) async {
+    _quranFontFamily = family;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('quranFontFamily', family);
     notifyListeners();
   }
 

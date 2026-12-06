@@ -11,9 +11,16 @@ import 'ui/theme/app_theme.dart';
 import 'ui/screens/home_screen.dart';
 import 'ui/screens/settings_screen.dart';
 import 'ui/screens/routine_planner_screen.dart';
+import 'ui/screens/worldly_screen.dart';
+import 'ui/screens/reports_screen.dart';
 import 'services/storage_service.dart';
 import 'services/notification_service.dart';
 import 'services/alarm_service.dart';
+import 'services/audio_service.dart';
+import 'services/tasbih_service.dart';
+import 'services/auth_service.dart';
+import 'services/backup_service.dart';
+import 'services/font_service.dart';
 import 'models/app_settings.dart';
 import 'utils/constants.dart';
 import 'ui/widgets/crash_screen.dart';
@@ -110,6 +117,56 @@ void main() {
         return;
       }
 
+      // Step 6: Initialize Font Service
+      try {
+        await FontService.initialize();
+        _logInitStep('FontService', 'OK');
+      } catch (e, stack) {
+        _captureError(e.toString(), stack.toString(), 'FontService.init()');
+        _showCrashAndExit('Font initialization failed');
+        return;
+      }
+
+      // Step 7: Initialize Audio Service
+      try {
+        await AudioService().initialize();
+        _logInitStep('AudioService', 'OK');
+      } catch (e, stack) {
+        _captureError(e.toString(), stack.toString(), 'AudioService.init()');
+        _showCrashAndExit('Audio initialization failed');
+        return;
+      }
+
+      // Step 8: Initialize Tasbih Service
+      try {
+        await TasbihService.initialize();
+        _logInitStep('TasbihService', 'OK');
+      } catch (e, stack) {
+        _captureError(e.toString(), stack.toString(), 'TasbihService.init()');
+        _showCrashAndExit('Tasbih initialization failed');
+        return;
+      }
+
+      // Step 9: Initialize Auth Service
+      try {
+        await AuthService.initialize();
+        _logInitStep('AuthService', 'OK');
+      } catch (e, stack) {
+        _captureError(e.toString(), stack.toString(), 'AuthService.init()');
+        _showCrashAndExit('Auth initialization failed');
+        return;
+      }
+
+      // Step 10: Initialize Backup Service
+      try {
+        await BackupService.initialize();
+        _logInitStep('BackupService', 'OK');
+      } catch (e, stack) {
+        _captureError(e.toString(), stack.toString(), 'BackupService.init()');
+        _showCrashAndExit('Backup initialization failed');
+        return;
+      }
+
       // All good - run the app
       runApp(
         ChangeNotifierProvider.value(
@@ -189,6 +246,11 @@ class DeenODuniyaApp extends StatelessWidget {
           routes: {
             AppRoutes.settings: (context) => const SettingsScreen(),
             AppRoutes.routinePlanner: (context) => const RoutinePlannerScreen(),
+            AppRoutes.prayerTimes: (context) => const HomeScreen(), // Will navigate to prayer tab
+            AppRoutes.ibadat: (context) => const HomeScreen(), // Will navigate to ibadat tab
+            AppRoutes.calendar: (context) => const HomeScreen(), // Will navigate to calendar tab
+            AppRoutes.worldly: (context) => const WorldlyScreen(),
+            AppRoutes.reports: (context) => const ReportsScreen(),
           },
         );
       },

@@ -93,7 +93,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get waterReminder => 'پانی کی یاد دہانی';
 
   @override
-  String get waterDesc => 'دن بھر ہائیڈریٹد رہیں';
+  String get waterDesc => 'دن بھر ہائیڈریٹڈ رہیں';
 
   @override
   String get exercise => 'ورزش';
@@ -462,7 +462,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get selectTemplate => 'تمپلیٹ منتخب کریں';
 
   @override
-  String get theme => ' تھیم';
+  String get theme => ' تھیمر';
 
   @override
   String get themeDesc => 'لائٹ، ڈارک، یا سسٹم تھیم منتخب کریں';
@@ -676,6 +676,732 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get continueYesterday => 'کل سے جاری رکھیں';
+
+  @override
+  String get qiblaDirection => 'قبلة کی سمت';
+
+  @override
+  String get direction => 'سمت';
+
+  @override
+  String get distance => 'فاصلہ';
+
+  @override
+  String get kaaba => 'کعبہ';
+
+  @override
+  String get makkah => 'مکہ';
+
+  @override
+  String get sunnahPrayers => 'سنت نمازیں';
+
+  @override
+  String get viewAll => 'سب دیکھیں';
+
+  @override
+  String get timeRemaining => 'باقی وقت';
+
+  @override
+  String get prayerType => 'نماز کی قسم';
+
+  @override
+  String get rakats => 'رکعتیں';
+
+  @override
+  String get close => 'بند کریں';
+
+  @override
+  String get setReminder => 'یاد دہانی لگائیں';
+
+  @override
+  String get tasbih => 'تسبیح';
+
+  @override
+  String get duas => 'دعائیں';
+
+  @override
+  String get dailyAyah => 'آج کی آیت';
+
+  @override
+  String get surahs => 'سورتیں';
+
+  @override
+  String get bookmarks => 'بک مارکس';
+
+  @override
+  String get noBookmarks => 'کوئی بک مارک نہیں';
+
+  @override
+  String get bookmarksDesc => 'آیتیں بک مارک کریں تاکہ فوری رسائی ہو';
+
+  @override
+  String get morningAzkar => 'صبح کے اذکار';
+
+  @override
+  String get eveningAzkar => 'شام کے اذکار';
+
+  @override
+  String get sleepAzkar => 'سونے کے اذکار';
+
+  @override
+  String get progress => 'ترقی';
+
+  @override
+  String get complete => 'مکمل';
+
+  @override
+  String get count => 'گنتی';
+
+  @override
+  String get play => 'چلائیں';
+
+  @override
+  String get tasbihComplete => 'تسبیح مکمل!';
+
+  @override
+  String get tapToCountLongPressReset => 'گنتی کے لیے ٹاپ کریں، ری سیٹ کے لیے دیر تک دبائیں';
+
+  @override
+  String get quickTargets => 'فوری تارگٹ';
+
+  @override
+  String get multipleCounters => 'متعدد کاؤنٹرز';
+
+  @override
+  String get active => 'فعال';
+
+  @override
+  String get morningEvening => 'صبح و شام';
+
+  @override
+  String get protection => 'حفاظت';
+
+  @override
+  String get needsWishes => 'ضروریات اور خواہشات';
+
+  @override
+  String get forgiveness => 'معافی';
+
+  @override
+  String get parentsFamily => 'والدین اور خاندان';
+
+  @override
+  String get noDuasInCategory => 'اس زمرے میں ابھی دعائیں نہیں ہیں';
+
+  @override
+  String get hijri => 'ہجری';
+
+  @override
+  String get gregorian => 'عیسوی';
+
+  @override
+  String get today => 'آج';
+
+  @override
+  String get islamicEvents => 'اسلامی تقاریب';
+
+  @override
+  String get islamicNewYear => 'اسلامی نئے سال';
+
+  @override
+  String get taziyah => 'تعزیہ';
+
+  @override
+  String get ashura => 'عاشورہ';
+
+  @override
+  String get arbaeen => 'اربعین';
+
+  @override
+  String get eidMiladUnNabi => 'عید میلاد النبی ﷺ';
+
+  @override
+  String get ursGhausUlAzam => 'عرس غوث الاعظم';
+
+  @override
+  String get startOfRajab => 'رجب کا آغاز';
+
+  @override
+  String get shabEMeraj => 'شب معراج';
+
+  @override
+  String get shabEBaraat => 'شب برات';
+
+  @override
+  String get ramadanBegins => 'رمضان کا آغاز';
+
+  @override
+  String get laylatulQadr => 'شہب قدر';
+
+  @override
+  String get eidUlFitr => 'عید الڤطر';
+
+  @override
+  String get dhulQadahBegins => 'ذوالقعدہ کا آغاز';
+
+  @override
+  String get dhulHijjahBegins => 'ذوالحجہ کا آغاز';
+
+  @override
+  String get yaumAlTarwiyah => 'یوم ترویہ';
+
+  @override
+  String get yaumAlArafah => 'یوم عرفہ';
+
+  @override
+  String get eidUlAdha => 'عید الاذحٰی';
+
+  @override
+  String get eidAlGhadir => 'عید الغدیر';
+
+  @override
+  String get ursDataGanjBakhsh => 'عرس داتا گنج بخش';
+
+  @override
+  String get ursAalaHazrat => 'عرس اعلیٰ حضرت';
+
+  @override
+  String get ursKhwajaMoinuddinChishti => 'عرس خواجہ معین الدین چشتی';
+
+  @override
+  String get giyarweenSharif => 'گیارویں شریف';
+
+  @override
+  String get ursBibiFatima => 'عرس بی بی فاطمہ';
+
+  @override
+  String get martyrdomImamHussain => 'امام حسین کی شہادت';
+
+  @override
+  String get dayBeforeAshura => 'عاشورہ سے پہلے کا دن';
+
+  @override
+  String get fortyDaysAfterAshura => 'عاشورہ کے 40 دن بعد';
+
+  @override
+  String get birthOfProphet => 'حضور نبی کریم ﷺ کی ولادت';
+
+  @override
+  String get hazratAbdulQadirJilani => 'حضور غوث الاعزم عبدالقادر جيلانى';
+
+  @override
+  String get sacredMonthBegins => 'حرم مہینہ کا آغاز';
+
+  @override
+  String get nightOfAscension => 'معراج کی رات';
+
+  @override
+  String get nightOfForgiveness => 'مغفرت کی رات';
+
+  @override
+  String get firstFast => 'پہلا روزہ';
+
+  @override
+  String get nightOfPower => 'قدر کی رات';
+
+  @override
+  String get festivalBreakingFast => 'رکھنے والوں کا عید';
+
+  @override
+  String get sacredMonth => 'حرم مہینہ';
+
+  @override
+  String get hajjSeason => 'حج کا موسم';
+
+  @override
+  String get hajjBegins => 'حج کا آغاز';
+
+  @override
+  String get dayOfArafah => 'عرفہ کا دن';
+
+  @override
+  String get festivalOfSacrifice => 'قربانی کا عید';
+
+  @override
+  String get eventOfGhadirKhumm => 'غدیر خم کا واقعہ';
+
+  @override
+  String get hazratAliHujwiri => 'حضرت علی ہجویری (داتا صاحب)';
+
+  @override
+  String get imamAhmadRazaKhan => 'امام احمد رضا خان بریلوی';
+
+  @override
+  String get gharibNawaz => 'غریب نواز عجمیر شریف';
+
+  @override
+  String get daughterOfProphet => 'حضور نبی کریم ﷺ کی بیٹی';
+
+  @override
+  String get arabicFont => 'عربی فونٹ';
+
+  @override
+  String get quranFont => 'قرآنی فونٹ';
+
+  @override
+  String get audioSettings => 'آڈیو ترتیبات';
+
+  @override
+  String get masterVolume => 'میکس والیم';
+
+  @override
+  String get adhanVolume => 'اذان والیم';
+
+  @override
+  String get azkarVolume => 'اذکار والیم';
+
+  @override
+  String get tasbihVolume => 'تسبیح والیم';
+
+  @override
+  String get adhanEnabled => 'اذان آڈیو';
+
+  @override
+  String get adhanEnabledDesc => 'اذان آڈیو پلی بیک فعال/غیر فعال کریں';
+
+  @override
+  String get azkarEnabled => 'اذکار آڈیو';
+
+  @override
+  String get azkarEnabledDesc => 'اذکار آڈیو پلی بیک فعال/غیر فعال کریں';
+
+  @override
+  String get tasbihEnabled => 'تسبیح آڈیو';
+
+  @override
+  String get tasbihEnabledDesc => 'تسبیح آڈیو فیڈبیک فعال/غیر فعال کریں';
+
+  @override
+  String get adhanSound => 'اذان کی آواز';
+
+  @override
+  String get playInBackground => 'پس منظر میں چلائیں';
+
+  @override
+  String get playInBackgroundDesc => 'ایپ چھپانے پر بھی آڈیو جاری رکھیں';
+
+  @override
+  String get privacySecurity => 'راز داری اور سیکیورٹی';
+
+  @override
+  String get appLock => 'ایپ لاک';
+
+  @override
+  String get changePin => 'پن تحويل کریں';
+
+  @override
+  String get changePinDesc => 'اپنے ایپ لاک پن کو تبدیل کریں';
+
+  @override
+  String get biometricLock => 'بائیومیکٹرک لاک';
+
+  @override
+  String get autoLockTimeout => 'خودکار لاک ٹائم آؤٹ';
+
+  @override
+  String get setPin => 'پن مقرر کریں';
+
+  @override
+  String get enterPin => 'پن درج کریں';
+
+  @override
+  String get confirmPin => 'پن کی تصدیق کریں';
+
+  @override
+  String get enterCurrentPin => 'موجودہ پن درج کریں';
+
+  @override
+  String get pin => 'پن';
+
+  @override
+  String get pinsDoNotMatch => 'پن میل نہیں کھاتے';
+
+  @override
+  String get pinSetSuccess => 'پن کامیابی سے مقرر ہوا';
+
+  @override
+  String get pinRemoved => 'پن ہٹا دیا گیا';
+
+  @override
+  String get pinChanged => 'پن کامیابی سے تبدیل ہوا';
+
+  @override
+  String get invalidPinChange => 'غلط پن یا پن میل نہیں کھاتے';
+
+  @override
+  String get incorrectPin => 'غلط پن';
+
+  @override
+  String get removePin => 'پن ہٹائیں';
+
+  @override
+  String get shareBackup => 'بیک اپ شیئر کریں';
+
+  @override
+  String get shareBackupDesc => 'بیک اپ فائل کو دیگر ایپس کے ذریعے شیئر کریں';
+
+  @override
+  String get manageBackups => 'بیک اپس کا انتظام';
+
+  @override
+  String get manageBackupsDesc => 'مقامی بیک اپ فائلوں کو دیکھیں اور حذف کریں';
+
+  @override
+  String get autoBackup => 'خودکار بیک اپ';
+
+  @override
+  String get enabled => 'فعال';
+
+  @override
+  String get disabled => 'غیر فعال';
+
+  @override
+  String get tasbihSettings => 'تسبیح کی ترتیبات';
+
+  @override
+  String get hapticFeedback => 'ہاپٹک فیڈبیک';
+
+  @override
+  String get hapticFeedbackDesc => 'تسبیح گنتی پر وائبریشن';
+
+  @override
+  String get sound => 'آواز';
+
+  @override
+  String get soundDesc => 'تسبیح گنتی پر آڈیو فیڈبیک';
+
+  @override
+  String get keepScreenOn => 'اسکرین چالو رکھیں';
+
+  @override
+  String get keepScreenOnDesc => 'تسبیح کے دوران اسکرین ٹائم آؤٹ روکیں';
+
+  @override
+  String get remove => 'ہٹائیں';
+
+  @override
+  String get currentPin => 'موجودہ پن';
+
+  @override
+  String get newPin => 'نیا پن';
+
+  @override
+  String get noBackupsFound => 'کوئی بیک اپ نہیں ملا';
+
+  @override
+  String get clearAllDataFinalConfirm => 'اس سے آپ کا tamam ڈیٹا لزوالم ابد حذف ہو جائے گا۔ یہ عمل واپس نہیں ہو سکتا۔';
+
+  @override
+  String get allDataCleared => 'تمام ڈیٹا صاف کر دیا گیا ہے';
+
+  @override
+  String get confirm => 'تصدیق کریں';
+
+  @override
+  String get chartComingSoon => 'چارت جلد آئے گا';
+
+  @override
+  String get noDataAvailable => 'کوئی ڈیٹا دستیاب نہیں';
+
+  @override
+  String get totalExpenses => 'کل خرچے';
+
+  @override
+  String get expenses => 'اخراجات';
+
+  @override
+  String get tasks => 'کام';
+
+  @override
+  String get water => 'پانی';
+
+  @override
+  String get weeklyProgress => 'ہفتہ وار پیش رفت';
+
+  @override
+  String get week => 'ہفتہ';
+
+  @override
+  String get noExpenseData => 'خرچ کا کوئی ڈیٹا دستیاب نہیں';
+
+  @override
+  String get moneyTaken => 'لیا ہوا paisa';
+
+  @override
+  String get dueDate => 'مقررہ تاریخ';
+
+  @override
+  String get notes => 'نوٹس';
+
+  @override
+  String get taskCompletion => 'کاموں کی تکمیل';
+
+  @override
+  String get waterIntake => 'پانی کا اندراج';
+
+  @override
+  String get waterStreak => 'پانی کا سلسلہ';
+
+  @override
+  String get exerciseStreak => 'ورزش کا سلسلہ';
+
+  @override
+  String get prayerStreak => 'نماز کا سلسلہ';
+
+  @override
+  String get fastingStreak => 'روزے کا سلسلہ';
+
+  @override
+  String get tasbihStreak => 'تسبیح کا سلسلہ';
+
+  @override
+  String get totalDhikr => 'کل ذکر';
+
+  @override
+  String get streak => 'سلسلہ';
+
+  @override
+  String get weeklyTrend => 'ہفتہ وار رجحان';
+
+  @override
+  String get fasts => 'روزے';
+
+  @override
+  String get quranProgress => 'قرآن کی پیش رفت';
+
+  @override
+  String get bookmarksSaved => 'بک مارکس محفوظ';
+
+  @override
+  String get prayerCompletion => 'نماز کی تکمیل';
+
+  @override
+  String get fastingCompletion => 'روزے کی تکمیل';
+
+  @override
+  String get todo => 'کارنامہ';
+
+  @override
+  String get timer => 'ٹائمر';
+
+  @override
+  String get sleep => 'نیند';
+
+  @override
+  String get medicine => 'دوا';
+
+  @override
+  String get loans => 'قرض';
+
+  @override
+  String get worldly => 'دنیاوی زندگی';
+
+  @override
+  String get pending => 'زیر التواء';
+
+  @override
+  String get completed => 'مکمل';
+
+  @override
+  String get pendingTasks => 'زیر التواء کام';
+
+  @override
+  String get completedTasks => 'مکمل کام';
+
+  @override
+  String get noTodosYet => 'ابھی کوئی کام نہیں';
+
+  @override
+  String get addTodo => 'کام شامل کریں';
+
+  @override
+  String get editTodo => 'کام ترمیم کریں';
+
+  @override
+  String get title => 'عنوان';
+
+  @override
+  String get none => 'کوئی نہیں';
+
+  @override
+  String get priority => 'ترجیح';
+
+  @override
+  String get low => 'کم';
+
+  @override
+  String get medium => 'درمیانہ';
+
+  @override
+  String get high => 'زیادہ';
+
+  @override
+  String get pomodoro => 'پووموڈورو';
+
+  @override
+  String get shortBreak => 'مختصر وقفہ';
+
+  @override
+  String get longBreak => 'لمبا وقفہ';
+
+  @override
+  String get custom => 'مخصوص';
+
+  @override
+  String get running => 'جاری ہے';
+
+  @override
+  String get finished => 'مکمل ہو گیا';
+
+  @override
+  String get tapToStart => 'شروع کرنے کے لیے ٹاپ کریں';
+
+  @override
+  String get reset => ' دوبارہ سیٹ کریں';
+
+  @override
+  String get pause => 'رکیں';
+
+  @override
+  String get start => 'شروع کریں';
+
+  @override
+  String get customTimer => 'مخصوص ٹائمر';
+
+  @override
+  String get todayEntries => 'آج کی اندراجیں';
+
+  @override
+  String get totalMinutes => 'کل منٹ';
+
+  @override
+  String get caloriesBurned => 'جلئی हुई کیلوریز';
+
+  @override
+  String get todayWorkouts => 'آج کی ورزشیں';
+
+  @override
+  String get addExercise => 'ورزش شامل کریں';
+
+  @override
+  String get editExercise => 'ورزش ترمیم کریں';
+
+  @override
+  String get type => 'قسم';
+
+  @override
+  String get calories => 'کیلوریز';
+
+  @override
+  String get totalSleep => 'کل نیند';
+
+  @override
+  String get target => 'ہدف';
+
+  @override
+  String get sleepRecords => 'نیند کے ریکارڈ';
+
+  @override
+  String get addSleep => 'نیند شامل کریں';
+
+  @override
+  String get editSleep => 'نیند ترمیم کریں';
+
+  @override
+  String get sleepTime => 'سونے کا وقت';
+
+  @override
+  String get wakeTime => 'جہانے کا وقت';
+
+  @override
+  String get todayMedicines => 'آج کی ادویات';
+
+  @override
+  String get addMedicine => 'دوا شامل کریں';
+
+  @override
+  String get editMedicine => 'دوا ترمیم کریں';
+
+  @override
+  String get name => 'نام';
+
+  @override
+  String get dosage => 'خوراک';
+
+  @override
+  String get time => 'وقت';
+
+  @override
+  String get frequencyHours => 'فریکوئنسی (گھنٹے)';
+
+  @override
+  String get hours => 'گھنٹے';
+
+  @override
+  String get todayExpenses => 'آج کے اخراجات';
+
+  @override
+  String get byCategory => 'زمرے کے لحاظ سے';
+
+  @override
+  String get allExpenses => 'तमाम اخراجات';
+
+  @override
+  String get addExpense => 'اخراج شامل کریں';
+
+  @override
+  String get editExpense => 'اخراج ترمیم کریں';
+
+  @override
+  String get amount => 'رقم';
+
+  @override
+  String get category => 'زمرہ';
+
+  @override
+  String get moneyGiven => 'دیا ہوا paisa';
+
+  @override
+  String get moneyGivenList => 'دیا ہوا پیسے کی فہرست';
+
+  @override
+  String get moneyTakenList => 'لیا ہوا پیسے کی فہرست';
+
+  @override
+  String get remaining => 'باقی';
+
+  @override
+  String get personName => 'شخص کا نام';
+
+  @override
+  String get totalAmount => 'کل رقم';
+
+  @override
+  String get paidAmount => 'ادا شدہ رقم';
+
+  @override
+  String get addLoan => 'قرض شامل کریں';
+
+  @override
+  String get editLoan => 'قرض ترمیم کریں';
+
+  @override
+  String get set => 'مقرر کریں';
+
+  @override
+  String get taken => 'لیا گیا';
+
+  @override
+  String get reports => 'رپورٹس';
+
+  @override
+  String get muhasaba => 'محاسبہ';
+
+  @override
+  String get weeklyReport => 'ہفتہ وار رپورٹ';
+
+  @override
+  String get monthlyReport => 'ماہانہ رپورٹ';
 }
 
 /// The translations for Urdu, as used in India (`ur_IN`).
@@ -770,7 +1496,7 @@ class AppLocalizationsUrIn extends AppLocalizationsUr {
   String get waterDesc => 'Din bhar hydrated rahein';
 
   @override
-  String get exercise => 'Warzish';
+  String get exercise => 'Exercise';
 
   @override
   String get exerciseDesc => 'Apni warzish ko track karein';
@@ -872,7 +1598,7 @@ class AppLocalizationsUrIn extends AppLocalizationsUr {
   String get hijriAdjustmentDesc => 'Chand dekhne ke farq ke liye tameem';
 
   @override
-  String get days => 'din';
+  String get days => 'Days';
 
   @override
   String get forbiddenTimes => 'Manahee Auqat';
@@ -998,7 +1724,7 @@ class AppLocalizationsUrIn extends AppLocalizationsUr {
   String get enterTaskTitleRoman => 'Roman Urdu mein kaam ka unwan';
 
   @override
-  String get description => 'Tafseel';
+  String get description => 'Description';
 
   @override
   String get enterDescription => 'Tafseel darj karein';
@@ -1341,4 +2067,730 @@ class AppLocalizationsUrIn extends AppLocalizationsUr {
 
   @override
   String get continueYesterday => 'Kal Se Jari Rakhein';
+
+  @override
+  String get qiblaDirection => 'Qibla ki Simt';
+
+  @override
+  String get direction => 'Simt';
+
+  @override
+  String get distance => 'Fasla';
+
+  @override
+  String get kaaba => 'Kaaba';
+
+  @override
+  String get makkah => 'Makkah';
+
+  @override
+  String get sunnahPrayers => 'Sunnat Namazein';
+
+  @override
+  String get viewAll => 'Sab Dekhein';
+
+  @override
+  String get timeRemaining => 'Baqi Waqt';
+
+  @override
+  String get prayerType => 'Namaz ki Qism';
+
+  @override
+  String get rakats => 'Rakatein';
+
+  @override
+  String get close => 'Band Karein';
+
+  @override
+  String get setReminder => 'Yaad Dahani Lagayein';
+
+  @override
+  String get tasbih => 'Tasbih';
+
+  @override
+  String get duas => 'Duayein';
+
+  @override
+  String get dailyAyah => 'Aaj ki Ayat';
+
+  @override
+  String get surahs => 'Suratein';
+
+  @override
+  String get bookmarks => 'Bookmarks';
+
+  @override
+  String get noBookmarks => 'Koi Bookmark Nahi';
+
+  @override
+  String get bookmarksDesc => 'Aayatein bookmark karein taake fori rasai ho';
+
+  @override
+  String get morningAzkar => 'Subah ke Azkar';
+
+  @override
+  String get eveningAzkar => 'Sham ke Azkar';
+
+  @override
+  String get sleepAzkar => 'Sone ke Azkar';
+
+  @override
+  String get progress => 'Taraqqi';
+
+  @override
+  String get complete => 'Mukammal';
+
+  @override
+  String get count => 'Ginti';
+
+  @override
+  String get play => 'Chalayein';
+
+  @override
+  String get tasbihComplete => 'Tasbih Mukammal!';
+
+  @override
+  String get tapToCountLongPressReset => 'Ginti ke liye tap karein, reset ke liye der tak dabayein';
+
+  @override
+  String get quickTargets => 'Fori Targets';
+
+  @override
+  String get multipleCounters => 'Mutaddid Counters';
+
+  @override
+  String get active => 'Faal';
+
+  @override
+  String get morningEvening => 'Subah o Sham';
+
+  @override
+  String get protection => 'Hifazat';
+
+  @override
+  String get needsWishes => 'Zarooriyatein aur Khwahishat';
+
+  @override
+  String get forgiveness => 'Maafi';
+
+  @override
+  String get parentsFamily => 'Walidein aur Khandan';
+
+  @override
+  String get noDuasInCategory => 'Is category mein abhi duayein nahi hain';
+
+  @override
+  String get hijri => 'Hijri';
+
+  @override
+  String get gregorian => 'Gregorian';
+
+  @override
+  String get today => 'Aaj';
+
+  @override
+  String get islamicEvents => 'Islamic Taqareeb';
+
+  @override
+  String get islamicNewYear => 'Islamic Naye Saal';
+
+  @override
+  String get taziyah => 'Taziyah';
+
+  @override
+  String get ashura => 'Ashura';
+
+  @override
+  String get arbaeen => 'Arbaeen';
+
+  @override
+  String get eidMiladUnNabi => 'Eid Milad un Nabi ﷺ';
+
+  @override
+  String get ursGhausUlAzam => 'Urs Ghaus ul Azam';
+
+  @override
+  String get startOfRajab => 'Rajab ka Aaghaz';
+
+  @override
+  String get shabEMeraj => 'Shab-e-Meraj';
+
+  @override
+  String get shabEBaraat => 'Shab-e-Barat';
+
+  @override
+  String get ramadanBegins => 'Ramadan ka Aaghaz';
+
+  @override
+  String get laylatulQadr => 'Shab-e-Qadr';
+
+  @override
+  String get eidUlFitr => 'Eid ul Fitr';
+
+  @override
+  String get dhulQadahBegins => 'Zul Qadah ka Aaghaz';
+
+  @override
+  String get dhulHijjahBegins => 'Zul Hijjah ka Aaghaz';
+
+  @override
+  String get yaumAlTarwiyah => 'Yaum al-Tarwiyah';
+
+  @override
+  String get yaumAlArafah => 'Yaum al-Arafah';
+
+  @override
+  String get eidUlAdha => 'Eid ul Adha';
+
+  @override
+  String get eidAlGhadir => 'Eid al-Ghadir';
+
+  @override
+  String get ursDataGanjBakhsh => 'Urs Data Ganj Bakhsh';
+
+  @override
+  String get ursAalaHazrat => 'Urs Aala Hazrat';
+
+  @override
+  String get ursKhwajaMoinuddinChishti => 'Urs Khwaja Moinuddin Chishti';
+
+  @override
+  String get giyarweenSharif => 'Giyarween Sharif';
+
+  @override
+  String get ursBibiFatima => 'Urs Bibi Fatima';
+
+  @override
+  String get martyrdomImamHussain => 'Imam Hussain ki Shahadat';
+
+  @override
+  String get dayBeforeAshura => 'Ashura se Pehle ka Din';
+
+  @override
+  String get fortyDaysAfterAshura => 'Ashura ke 40 Din Baad';
+
+  @override
+  String get birthOfProphet => 'Hazoor Nabi Karim ﷺ ki Wiladat';
+
+  @override
+  String get hazratAbdulQadirJilani => 'Hazoor Ghaus ul Azam Abdul Qadir Jilani';
+
+  @override
+  String get sacredMonthBegins => 'Haram Mahine ka Aaghaz';
+
+  @override
+  String get nightOfAscension => 'Meraj ki Raat';
+
+  @override
+  String get nightOfForgiveness => 'Maghfirat ki Raat';
+
+  @override
+  String get firstFast => 'Pehla Roza';
+
+  @override
+  String get nightOfPower => 'Qadr ki Raat';
+
+  @override
+  String get festivalBreakingFast => 'Rakhne Walon ka Eid';
+
+  @override
+  String get sacredMonth => 'Haram Mahina';
+
+  @override
+  String get hajjSeason => 'Haj ka Mausam';
+
+  @override
+  String get hajjBegins => 'Haj ka Aaghaz';
+
+  @override
+  String get dayOfArafah => 'Arafah ka Din';
+
+  @override
+  String get festivalOfSacrifice => 'Qurbani ka Eid';
+
+  @override
+  String get eventOfGhadirKhumm => 'Ghadeer Khumm ka Waqia';
+
+  @override
+  String get hazratAliHujwiri => 'Hazrat Ali Hujwiri (Data Sahib)';
+
+  @override
+  String get imamAhmadRazaKhan => 'Imam Ahmad Raza Khan Barelvi';
+
+  @override
+  String get gharibNawaz => 'Ghareeb Nawaz Ajmer Sharif';
+
+  @override
+  String get daughterOfProphet => 'Hazoor Nabi Karim ﷺ ki Beti';
+
+  @override
+  String get arabicFont => 'Arabic Font';
+
+  @override
+  String get quranFont => 'Quran Font';
+
+  @override
+  String get audioSettings => 'Audio Tarteebaat';
+
+  @override
+  String get masterVolume => 'Master Volume';
+
+  @override
+  String get adhanVolume => 'Azan Volume';
+
+  @override
+  String get azkarVolume => 'Azkar Volume';
+
+  @override
+  String get tasbihVolume => 'Tasbih Volume';
+
+  @override
+  String get adhanEnabled => 'Azan Audio';
+
+  @override
+  String get adhanEnabledDesc => 'Azan audio playback faal/ghair faal karein';
+
+  @override
+  String get azkarEnabled => 'Azkar Audio';
+
+  @override
+  String get azkarEnabledDesc => 'Azkar audio playback faal/ghair faal karein';
+
+  @override
+  String get tasbihEnabled => 'Tasbih Audio';
+
+  @override
+  String get tasbihEnabledDesc => 'Tasbih audio feedback faal/ghair faal karein';
+
+  @override
+  String get adhanSound => 'Azan ki Aawaz';
+
+  @override
+  String get playInBackground => 'Background mein Chalayein';
+
+  @override
+  String get playInBackgroundDesc => 'App chhupane par bhi audio jari rakhein';
+
+  @override
+  String get privacySecurity => 'Razdari aur Security';
+
+  @override
+  String get appLock => 'App Lock';
+
+  @override
+  String get changePin => 'PIN Tabdeel Karein';
+
+  @override
+  String get changePinDesc => 'Apne app lock PIN ko tabdeel karein';
+
+  @override
+  String get biometricLock => 'Biometric Lock';
+
+  @override
+  String get autoLockTimeout => 'Khudkar Lock Timeout';
+
+  @override
+  String get setPin => 'PIN Muqarrar Karein';
+
+  @override
+  String get enterPin => 'PIN Darj Karein';
+
+  @override
+  String get confirmPin => 'PIN ki Tasdeeq Karein';
+
+  @override
+  String get enterCurrentPin => 'Mojooda PIN Darj Karein';
+
+  @override
+  String get pin => 'PIN';
+
+  @override
+  String get pinsDoNotMatch => 'PIN match nahi karte';
+
+  @override
+  String get pinSetSuccess => 'PIN kamyabi se muqarrar hua';
+
+  @override
+  String get pinRemoved => 'PIN hata diya gaya';
+
+  @override
+  String get pinChanged => 'PIN kamyabi se tabdeel hua';
+
+  @override
+  String get invalidPinChange => 'Ghalat PIN ya PIN match nahi karte';
+
+  @override
+  String get incorrectPin => 'Ghalat PIN';
+
+  @override
+  String get removePin => 'PIN Hatayein';
+
+  @override
+  String get shareBackup => 'Backup Share Karein';
+
+  @override
+  String get shareBackupDesc => 'Backup file ko doosre apps ke zariye share karein';
+
+  @override
+  String get manageBackups => 'Backups ka Intizam';
+
+  @override
+  String get manageBackupsDesc => 'Muqami backup files ko dekhein aur delete karein';
+
+  @override
+  String get autoBackup => 'Khudkar Backup';
+
+  @override
+  String get enabled => 'Faal';
+
+  @override
+  String get disabled => 'Ghair Faal';
+
+  @override
+  String get tasbihSettings => 'Tasbih ki Tarteebaat';
+
+  @override
+  String get hapticFeedback => 'Haptic Feedback';
+
+  @override
+  String get hapticFeedbackDesc => 'Tasbih ginti par vibration';
+
+  @override
+  String get sound => 'Aawaz';
+
+  @override
+  String get soundDesc => 'Tasbih ginti par audio feedback';
+
+  @override
+  String get keepScreenOn => 'Screen Chalu Rakhein';
+
+  @override
+  String get keepScreenOnDesc => 'Tasbih ke dauran screen timeout rokein';
+
+  @override
+  String get remove => 'Hatayein';
+
+  @override
+  String get currentPin => 'Mojooda PIN';
+
+  @override
+  String get newPin => 'Naya PIN';
+
+  @override
+  String get noBackupsFound => 'Koi backup nahi mila';
+
+  @override
+  String get clearAllDataFinalConfirm => 'Is se aap ka tamam data lazawal abdi delete ho jaye ga. Ye amal wapas nahi ho sakta.';
+
+  @override
+  String get allDataCleared => 'Tamam data saaf kar diya gaya hai';
+
+  @override
+  String get confirm => 'Tasdeeq Karein';
+
+  @override
+  String get chartComingSoon => 'Chart jald aaye ga';
+
+  @override
+  String get noDataAvailable => 'Koi data dostyab nahi';
+
+  @override
+  String get totalExpenses => 'Total Expenses';
+
+  @override
+  String get expenses => 'Expenses';
+
+  @override
+  String get tasks => 'Tasks';
+
+  @override
+  String get water => 'Water';
+
+  @override
+  String get weeklyProgress => 'Weekly Progress';
+
+  @override
+  String get week => 'Week';
+
+  @override
+  String get noExpenseData => 'No expense data available';
+
+  @override
+  String get moneyTaken => 'Money Taken';
+
+  @override
+  String get dueDate => 'Due Date';
+
+  @override
+  String get notes => 'Notes';
+
+  @override
+  String get taskCompletion => 'Task Completion';
+
+  @override
+  String get waterIntake => 'Water Intake';
+
+  @override
+  String get waterStreak => 'Water Streak';
+
+  @override
+  String get exerciseStreak => 'Exercise Streak';
+
+  @override
+  String get prayerStreak => 'Prayer Streak';
+
+  @override
+  String get fastingStreak => 'Fasting Streak';
+
+  @override
+  String get tasbihStreak => 'Tasbih Streak';
+
+  @override
+  String get totalDhikr => 'Total Dhikr';
+
+  @override
+  String get streak => 'Streak';
+
+  @override
+  String get weeklyTrend => 'Weekly Trend';
+
+  @override
+  String get fasts => 'Fasts';
+
+  @override
+  String get quranProgress => 'Quran Progress';
+
+  @override
+  String get bookmarksSaved => 'Bookmarks Saved';
+
+  @override
+  String get prayerCompletion => 'Prayer Completion';
+
+  @override
+  String get fastingCompletion => 'Fasting Completion';
+
+  @override
+  String get todo => 'Todo';
+
+  @override
+  String get timer => 'Timer';
+
+  @override
+  String get sleep => 'Sleep';
+
+  @override
+  String get medicine => 'Medicine';
+
+  @override
+  String get loans => 'Loans';
+
+  @override
+  String get worldly => 'Worldly Life';
+
+  @override
+  String get pending => 'Pending';
+
+  @override
+  String get completed => 'Completed';
+
+  @override
+  String get pendingTasks => 'Pending Tasks';
+
+  @override
+  String get completedTasks => 'Completed Tasks';
+
+  @override
+  String get noTodosYet => 'No tasks yet';
+
+  @override
+  String get addTodo => 'Add Task';
+
+  @override
+  String get editTodo => 'Edit Task';
+
+  @override
+  String get title => 'Title';
+
+  @override
+  String get none => 'None';
+
+  @override
+  String get priority => 'Priority';
+
+  @override
+  String get low => 'Low';
+
+  @override
+  String get medium => 'Medium';
+
+  @override
+  String get high => 'High';
+
+  @override
+  String get pomodoro => 'Pomodoro';
+
+  @override
+  String get shortBreak => 'Short Break';
+
+  @override
+  String get longBreak => 'Long Break';
+
+  @override
+  String get custom => 'Custom';
+
+  @override
+  String get running => 'Running';
+
+  @override
+  String get finished => 'Finished';
+
+  @override
+  String get tapToStart => 'Tap to Start';
+
+  @override
+  String get reset => 'Reset';
+
+  @override
+  String get pause => 'Pause';
+
+  @override
+  String get start => 'Start';
+
+  @override
+  String get customTimer => 'Custom Timer';
+
+  @override
+  String get todayEntries => 'Today\'s Entries';
+
+  @override
+  String get totalMinutes => 'Total Minutes';
+
+  @override
+  String get caloriesBurned => 'Calories Burned';
+
+  @override
+  String get todayWorkouts => 'Today\'s Workouts';
+
+  @override
+  String get addExercise => 'Add Exercise';
+
+  @override
+  String get editExercise => 'Edit Exercise';
+
+  @override
+  String get type => 'Type';
+
+  @override
+  String get calories => 'Calories';
+
+  @override
+  String get totalSleep => 'Total Sleep';
+
+  @override
+  String get target => 'Target';
+
+  @override
+  String get sleepRecords => 'Sleep Records';
+
+  @override
+  String get addSleep => 'Add Sleep';
+
+  @override
+  String get editSleep => 'Edit Sleep';
+
+  @override
+  String get sleepTime => 'Sleep Time';
+
+  @override
+  String get wakeTime => 'Wake Time';
+
+  @override
+  String get todayMedicines => 'Today\'s Medicines';
+
+  @override
+  String get addMedicine => 'Add Medicine';
+
+  @override
+  String get editMedicine => 'Edit Medicine';
+
+  @override
+  String get name => 'Name';
+
+  @override
+  String get dosage => 'Dosage';
+
+  @override
+  String get time => 'Time';
+
+  @override
+  String get frequencyHours => 'Frequency (Hours)';
+
+  @override
+  String get hours => 'hours';
+
+  @override
+  String get todayExpenses => 'Today\'s Expenses';
+
+  @override
+  String get byCategory => 'By Category';
+
+  @override
+  String get allExpenses => 'All Expenses';
+
+  @override
+  String get addExpense => 'Add Expense';
+
+  @override
+  String get editExpense => 'Edit Expense';
+
+  @override
+  String get amount => 'Amount';
+
+  @override
+  String get category => 'Category';
+
+  @override
+  String get moneyGiven => 'Money Given';
+
+  @override
+  String get moneyGivenList => 'Money Given List';
+
+  @override
+  String get moneyTakenList => 'Money Taken List';
+
+  @override
+  String get remaining => 'Remaining';
+
+  @override
+  String get personName => 'Person Name';
+
+  @override
+  String get totalAmount => 'Total Amount';
+
+  @override
+  String get paidAmount => 'Paid Amount';
+
+  @override
+  String get addLoan => 'Add Loan';
+
+  @override
+  String get editLoan => 'Edit Loan';
+
+  @override
+  String get set => 'Set';
+
+  @override
+  String get taken => 'Taken';
+
+  @override
+  String get reports => 'Reports';
+
+  @override
+  String get muhasaba => 'Muhasaba';
+
+  @override
+  String get weeklyReport => 'Weekly Report';
+
+  @override
+  String get monthlyReport => 'Monthly Report';
 }

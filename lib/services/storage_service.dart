@@ -8,6 +8,7 @@ import 'package:path/path.dart';
 import 'package:uuid/uuid.dart';
 import '../models/app_settings.dart';
 import '../models/routine.dart';
+import '../models/worldly_models.dart';
 import '../utils/constants.dart';
 
 class StorageService {
@@ -161,6 +162,94 @@ class StorageService {
       )
     ''');
 
+    // Todo items
+    await db.execute('''
+      CREATE TABLE todos (
+        id TEXT PRIMARY KEY,
+        date TEXT NOT NULL,
+        title TEXT NOT NULL,
+        description TEXT,
+        is_done INTEGER NOT NULL,
+        due_date TEXT,
+        priority INTEGER NOT NULL,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      )
+    ''');
+
+    // Water entries
+    await db.execute('''
+      CREATE TABLE water_entries (
+        id TEXT PRIMARY KEY,
+        date TEXT NOT NULL,
+        amount_ml INTEGER NOT NULL,
+        time TEXT NOT NULL
+      )
+    ''');
+
+    // Exercise entries
+    await db.execute('''
+      CREATE TABLE exercise_entries (
+        id TEXT PRIMARY KEY,
+        date TEXT NOT NULL,
+        name TEXT NOT NULL,
+        type TEXT NOT NULL,
+        duration_minutes INTEGER NOT NULL,
+        calories_burned INTEGER NOT NULL
+      )
+    ''');
+
+    // Sleep entries
+    await db.execute('''
+      CREATE TABLE sleep_entries (
+        id TEXT PRIMARY KEY,
+        date TEXT NOT NULL,
+        sleep_time TEXT NOT NULL,
+        wake_up_time TEXT NOT NULL,
+        quality INTEGER NOT NULL
+      )
+    ''');
+
+    // Medicine entries
+    await db.execute('''
+      CREATE TABLE medicine_entries (
+        id TEXT PRIMARY KEY,
+        date TEXT NOT NULL,
+        name TEXT NOT NULL,
+        dosage TEXT NOT NULL,
+        time TEXT NOT NULL,
+        frequency_hours INTEGER NOT NULL,
+        is_taken INTEGER NOT NULL
+      )
+    ''');
+
+    // Expense entries (new detailed model)
+    await db.execute('''
+      CREATE TABLE expense_entries (
+        id TEXT PRIMARY KEY,
+        date TEXT NOT NULL,
+        title TEXT NOT NULL,
+        amount REAL NOT NULL,
+        category TEXT NOT NULL,
+        notes TEXT
+      )
+    ''');
+
+    // Loan entries (new detailed model)
+    await db.execute('''
+      CREATE TABLE loan_entries (
+        id TEXT PRIMARY KEY,
+        person_name TEXT NOT NULL,
+        type TEXT NOT NULL,
+        total_amount REAL NOT NULL,
+        paid_amount REAL NOT NULL,
+        remaining_amount REAL NOT NULL,
+        due_date TEXT NOT NULL,
+        notes TEXT,
+        created_at TEXT NOT NULL
+      )
+    ''');
+
     // Settings backup
     await db.execute('''
       CREATE TABLE settings_backup (
@@ -176,6 +265,12 @@ class StorageService {
     await db.execute('CREATE INDEX idx_fasting_records_date ON fasting_records(date)');
     await db.execute('CREATE INDEX idx_expenses_date ON expenses(date)');
     await db.execute('CREATE INDEX idx_personal_events_date ON personal_events(date)');
+    await db.execute('CREATE INDEX idx_todos_date ON todos(date)');
+    await db.execute('CREATE INDEX idx_water_entries_date ON water_entries(date)');
+    await db.execute('CREATE INDEX idx_exercise_entries_date ON exercise_entries(date)');
+    await db.execute('CREATE INDEX idx_sleep_entries_date ON sleep_entries(date)');
+    await db.execute('CREATE INDEX idx_medicine_entries_date ON medicine_entries(date)');
+    await db.execute('CREATE INDEX idx_expense_entries_date ON expense_entries(date)');
   }
 
   // Settings
@@ -442,7 +537,347 @@ class StorageService {
     return results.map((r) => PersonalEvent.fromJson(r)).toList();
   }
 
-  // Backup & Restore
+  // ============ WORLDLY TRACKER METHODS ============
+
+  // Todos
+  Future<void> saveTodo(String dateKey, TodoItem todo) async {
+    final db = _database!;
+    await db.insert(
+      'todos',
+      {
+        'id': todo.id,
+        'date': dateKey,
+        'title': todo.title,
+        'description': todo.description,
+        'is_done': todo.isDone ? 1 : 0,
+        'due_date': todo.dueDate?.toIso8601String(),
+        'priority': todo.priority,
+        'created_at': todo.createdAt.toIso8601String(),
+        'updated_at': todo.updatedAt.toIso8601String(),
+      },
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<List<TodoItem>> getTodos(String dateKey) async {
+    final db = _database!;
+    final results = await db.query(
+      'todos',
+      where: 'date = ?',
+      whereArgs: [dateKey],
+      orderBy: 'priority DESC, created_at ASC',
+    );
+    return results.map((r) => TodoItem(
+      id: r['id'] as String,
+      title: r['title'] as String,
+      description: r['description'] as String? ?? '',
+      isDone: (r['is_done'] as int) == 1,
+      dueDate: r['due_date'] != null ? DateTime.parse(r['due_date'] as String) : null,
+      priority: r['priority'] as int? ?? 1,
+      createdAt: DateTime.parse(r['created_at'] as String),
+      updatedAt: DateTime.parse(r['updated_at'] as String),
+    )).toList();
+  }
+
+  Future<void> deleteTodo(String dateKey, String id) async {
+    final db = _database!;
+    await db.delete('todos', where: 'id = ? AND date = ?', whereArgs: [id, dateKey]);
+  }
+
+  // Water Entries
+  Future<void> saveWaterEntry(String dateKey, WaterEntry entry) async {
+    final db = _database!;
+    await db.insert(
+      'water_entries',
+      {
+        'id': entry.id,
+        'date': dateKey,
+        'amount_ml': entry.amountMl,
+        'time': entry.time.toIso8601String(),
+      },
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<List<WaterEntry>> getWaterEntries(String dateKey) async {
+    final db = _database!;
+    final results = await db.query(
+      'water_entries',
+      where: 'date = ?',
+      whereArgs: [dateKey],
+      orderBy: 'time ASC',
+    );
+    return results.map((r) => WaterEntry(
+      id: r['id'] as String,
+      amountMl: r['amount_ml'] as int,
+      time: DateTime.parse(r['time'] as String),
+    )).toList();
+  }
+
+  Future<void> deleteWaterEntry(String dateKey, String id) async {
+    final db = _database!;
+    await db.delete('water_entries', where: 'id = ? AND date = ?', whereArgs: [id, dateKey]);
+  }
+
+  // Exercise Entries
+  Future<void> saveExerciseEntry(String dateKey, ExerciseEntry entry) async {
+    final db = _database!;
+    await db.insert(
+      'exercise_entries',
+      {
+        'id': entry.id,
+        'date': dateKey,
+        'name': entry.name,
+        'type': entry.type.name,
+        'duration_minutes': entry.durationMinutes,
+        'calories_burned': entry.caloriesBurned,
+      },
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<List<ExerciseEntry>> getExerciseEntries(String dateKey) async {
+    final db = _database!;
+    final results = await db.query(
+      'exercise_entries',
+      where: 'date = ?',
+      whereArgs: [dateKey],
+      orderBy: 'date ASC',
+    );
+    return results.map((r) => ExerciseEntry(
+      id: r['id'] as String,
+      name: r['name'] as String,
+      type: ExerciseType.values.firstWhere(
+        (e) => e.name == r['type'],
+        orElse: () => ExerciseType.other,
+      ),
+      durationMinutes: r['duration_minutes'] as int,
+      caloriesBurned: r['calories_burned'] as int,
+      date: DateTime.parse(r['date'] as String),
+    )).toList();
+  }
+
+  Future<void> deleteExerciseEntry(String dateKey, String id) async {
+    final db = _database!;
+    await db.delete('exercise_entries', where: 'id = ? AND date = ?', whereArgs: [id, dateKey]);
+  }
+
+  // Sleep Entries
+  Future<void> saveSleepEntry(String dateKey, SleepEntry entry) async {
+    final db = _database!;
+    await db.insert(
+      'sleep_entries',
+      {
+        'id': entry.id,
+        'date': dateKey,
+        'sleep_time': entry.sleepTime.toIso8601String(),
+        'wake_up_time': entry.wakeUpTime.toIso8601String(),
+        'quality': entry.quality,
+      },
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<List<SleepEntry>> getSleepEntries(String dateKey) async {
+    final db = _database!;
+    final results = await db.query(
+      'sleep_entries',
+      where: 'date = ?',
+      whereArgs: [dateKey],
+      orderBy: 'sleep_time ASC',
+    );
+    return results.map((r) => SleepEntry(
+      id: r['id'] as String,
+      date: DateTime.parse(r['date'] as String),
+      sleepTime: DateTime.parse(r['sleep_time'] as String),
+      wakeUpTime: DateTime.parse(r['wake_up_time'] as String),
+      quality: r['quality'] as int? ?? 3,
+    )).toList();
+  }
+
+  Future<void> deleteSleepEntry(String dateKey, String id) async {
+    final db = _database!;
+    await db.delete('sleep_entries', where: 'id = ? AND date = ?', whereArgs: [id, dateKey]);
+  }
+
+  // Medicine Entries
+  Future<void> saveMedicineEntry(String dateKey, MedicineEntry entry) async {
+    final db = _database!;
+    await db.insert(
+      'medicine_entries',
+      {
+        'id': entry.id,
+        'date': dateKey,
+        'name': entry.name,
+        'dosage': entry.dosage,
+        'time': entry.time.toIso8601String(),
+        'frequency_hours': entry.frequencyHours,
+        'is_taken': entry.isTaken ? 1 : 0,
+      },
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<List<MedicineEntry>> getMedicineEntries(String dateKey) async {
+    final db = _database!;
+    final results = await db.query(
+      'medicine_entries',
+      where: 'date = ?',
+      whereArgs: [dateKey],
+      orderBy: 'time ASC',
+    );
+    return results.map((r) => MedicineEntry(
+      id: r['id'] as String,
+      name: r['name'] as String,
+      dosage: r['dosage'] as String,
+      time: DateTime.parse(r['time'] as String),
+      frequencyHours: r['frequency_hours'] as int? ?? 8,
+      isTaken: (r['is_taken'] as int) == 1,
+    )).toList();
+  }
+
+  Future<void> deleteMedicineEntry(String dateKey, String id) async {
+    final db = _database!;
+    await db.delete('medicine_entries', where: 'id = ? AND date = ?', whereArgs: [id, dateKey]);
+  }
+
+  // Expense Entries (new detailed model)
+  Future<void> saveExpenseEntry(ExpenseEntry entry) async {
+    final db = _database!;
+    await db.insert(
+      'expense_entries',
+      {
+        'id': entry.id,
+        'date': _formatDate(entry.date),
+        'title': entry.title,
+        'amount': entry.amount,
+        'category': entry.category.name,
+        'notes': entry.notes,
+      },
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<List<ExpenseEntry>> getExpenseEntriesForMonth(DateTime month) async {
+    final db = _database!;
+    final start = DateTime(month.year, month.month, 1);
+    final end = DateTime(month.year, month.month + 1, 0);
+    final results = await db.query(
+      'expense_entries',
+      where: 'date >= ? AND date <= ?',
+      whereArgs: [_formatDate(start), _formatDate(end)],
+      orderBy: 'date DESC',
+    );
+    return results.map((r) => ExpenseEntry(
+      id: r['id'] as String,
+      title: r['title'] as String,
+      amount: (r['amount'] as num).toDouble(),
+      category: ExpenseCategory.values.firstWhere(
+        (e) => e.name == r['category'],
+        orElse: () => ExpenseCategory.other,
+      ),
+      date: DateTime.parse(r['date'] as String),
+      notes: r['notes'] as String? ?? '',
+    )).toList();
+  }
+
+  Future<void> deleteExpenseEntry(String id) async {
+    final db = _database!;
+    await db.delete('expense_entries', where: 'id = ?', whereArgs: [id]);
+  }
+
+  // Loan Entries (new detailed model)
+  Future<void> saveLoanEntry(LoanEntry entry) async {
+    final db = _database!;
+    await db.insert(
+      'loan_entries',
+      {
+        'id': entry.id,
+        'person_name': entry.personName,
+        'type': entry.type.name,
+        'total_amount': entry.totalAmount,
+        'paid_amount': entry.paidAmount,
+        'remaining_amount': entry.remainingAmount,
+        'due_date': entry.dueDate.toIso8601String(),
+        'notes': entry.notes,
+        'created_at': entry.createdAt.toIso8601String(),
+      },
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<List<LoanEntry>> getAllLoanEntries() async {
+    final db = _database!;
+    final results = await db.query('loan_entries', orderBy: 'created_at DESC');
+    return results.map((r) => LoanEntry(
+      id: r['id'] as String,
+      personName: r['person_name'] as String,
+      type: LoanType.values.firstWhere(
+        (e) => e.name == r['type'],
+        orElse: () => LoanType.given,
+      ),
+      totalAmount: (r['total_amount'] as num).toDouble(),
+      paidAmount: (r['paid_amount'] as num).toDouble(),
+      remainingAmount: (r['remaining_amount'] as num).toDouble(),
+      dueDate: DateTime.parse(r['due_date'] as String),
+      notes: r['notes'] as String? ?? '',
+      createdAt: DateTime.parse(r['created_at'] as String),
+    )).toList();
+  }
+
+  // Get expense entries for a specific date
+  Future<List<ExpenseEntry>> getExpenseEntriesForDate(String dateKey) async {
+    final db = _database!;
+    final results = await db.query(
+      'expense_entries',
+      where: 'date = ?',
+      whereArgs: [dateKey],
+      orderBy: 'date DESC',
+    );
+    return results.map((r) => ExpenseEntry(
+      id: r['id'] as String,
+      title: r['title'] as String,
+      amount: (r['amount'] as num).toDouble(),
+      category: ExpenseCategory.values.firstWhere(
+        (e) => e.name == r['category'],
+        orElse: () => ExpenseCategory.other,
+      ),
+      date: DateTime.parse(r['date'] as String),
+      notes: r['notes'] as String? ?? '',
+    )).toList();
+  }
+
+  // Get loan entries for a specific date
+  Future<List<LoanEntry>> getLoanEntriesForDate(String dateKey) async {
+    final db = _database!;
+    final results = await db.query(
+      'loan_entries',
+      where: 'date = ?',
+      whereArgs: [dateKey],
+      orderBy: 'created_at DESC',
+    );
+    return results.map((r) => LoanEntry(
+      id: r['id'] as String,
+      personName: r['person_name'] as String,
+      type: LoanType.values.firstWhere(
+        (e) => e.name == r['type'],
+        orElse: () => LoanType.given,
+      ),
+      totalAmount: (r['total_amount'] as num).toDouble(),
+      paidAmount: (r['paid_amount'] as num).toDouble(),
+      remainingAmount: (r['remaining_amount'] as num).toDouble(),
+      dueDate: DateTime.parse(r['due_date'] as String),
+      notes: r['notes'] as String? ?? '',
+      createdAt: DateTime.parse(r['created_at'] as String),
+    )).toList();
+  }
+
+  Future<void> deleteLoanEntry(String id) async {
+    final db = _database!;
+    await db.delete('loan_entries', where: 'id = ?', whereArgs: [id]);
+  }
+
+  // Update backup to include new tables
   Future<File> exportBackup() async {
     final directory = await getApplicationDocumentsDirectory();
     final backupDir = Directory('${directory.path}/backups');
@@ -466,6 +901,13 @@ class StorageService {
       'loans',
       'ibadat_counters',
       'personal_events',
+      'todos',
+      'water_entries',
+      'exercise_entries',
+      'sleep_entries',
+      'medicine_entries',
+      'expense_entries',
+      'loan_entries',
     ];
 
     for (final table in tables) {
@@ -504,6 +946,13 @@ class StorageService {
         'loans',
         'ibadat_counters',
         'personal_events',
+        'todos',
+        'water_entries',
+        'exercise_entries',
+        'sleep_entries',
+        'medicine_entries',
+        'expense_entries',
+        'loan_entries',
       ];
 
       for (final table in tables) {

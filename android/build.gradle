@@ -26,11 +26,20 @@ subprojects {
     }
 }
 
-// Force NDK version for all Android projects
-gradle.projectsEvaluated {
-    subprojects {
-        if (project.plugins.hasPlugin('com.android.library') || project.plugins.hasPlugin('com.android.application')) {
-            project.android.ndkVersion = "27.0.12077973"
+// Force compileSdk and NDK version for all Android library projects
+// This fixes issues with plugins like audioplayers_android not specifying compileSdk
+subprojects {
+    // Configure when android plugin is added
+    project.plugins.withId('com.android.library') {
+        project.android {
+            compileSdk = 35
+            ndkVersion = "27.0.12077973"
+        }
+    }
+    project.plugins.withId('com.android.application') {
+        project.android {
+            compileSdk = 35
+            ndkVersion = "27.0.12077973"
         }
     }
 }

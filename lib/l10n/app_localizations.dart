@@ -1430,6 +1430,1458 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Continue from Yesterday'**
   String get continueYesterday;
+
+  /// No description provided for @qiblaDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'Qibla Direction'**
+  String get qiblaDirection;
+
+  /// No description provided for @direction.
+  ///
+  /// In en, this message translates to:
+  /// **'Direction'**
+  String get direction;
+
+  /// No description provided for @distance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get distance;
+
+  /// No description provided for @kaaba.
+  ///
+  /// In en, this message translates to:
+  /// **'Kaaba'**
+  String get kaaba;
+
+  /// No description provided for @makkah.
+  ///
+  /// In en, this message translates to:
+  /// **'Makkah'**
+  String get makkah;
+
+  /// No description provided for @sunnahPrayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunnah Prayers'**
+  String get sunnahPrayers;
+
+  /// No description provided for @viewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View All'**
+  String get viewAll;
+
+  /// No description provided for @timeRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Time Remaining'**
+  String get timeRemaining;
+
+  /// No description provided for @prayerType.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer Type'**
+  String get prayerType;
+
+  /// No description provided for @rakats.
+  ///
+  /// In en, this message translates to:
+  /// **'Rakats'**
+  String get rakats;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @setReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Reminder'**
+  String get setReminder;
+
+  /// No description provided for @tasbih.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasbih'**
+  String get tasbih;
+
+  /// No description provided for @duas.
+  ///
+  /// In en, this message translates to:
+  /// **'Duas'**
+  String get duas;
+
+  /// No description provided for @dailyAyah.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Ayah'**
+  String get dailyAyah;
+
+  /// No description provided for @surahs.
+  ///
+  /// In en, this message translates to:
+  /// **'Surahs'**
+  String get surahs;
+
+  /// No description provided for @bookmarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmarks'**
+  String get bookmarks;
+
+  /// No description provided for @noBookmarks.
+  ///
+  /// In en, this message translates to:
+  /// **'No Bookmarks Yet'**
+  String get noBookmarks;
+
+  /// No description provided for @bookmarksDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark verses to access them quickly'**
+  String get bookmarksDesc;
+
+  /// No description provided for @morningAzkar.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning Azkar'**
+  String get morningAzkar;
+
+  /// No description provided for @eveningAzkar.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening Azkar'**
+  String get eveningAzkar;
+
+  /// No description provided for @sleepAzkar.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep Azkar'**
+  String get sleepAzkar;
+
+  /// No description provided for @progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get progress;
+
+  /// No description provided for @complete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get complete;
+
+  /// No description provided for @count.
+  ///
+  /// In en, this message translates to:
+  /// **'Count'**
+  String get count;
+
+  /// No description provided for @play.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get play;
+
+  /// No description provided for @tasbihComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasbih Complete!'**
+  String get tasbihComplete;
+
+  /// No description provided for @tapToCountLongPressReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to count, long press to reset'**
+  String get tapToCountLongPressReset;
+
+  /// No description provided for @quickTargets.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Targets'**
+  String get quickTargets;
+
+  /// No description provided for @multipleCounters.
+  ///
+  /// In en, this message translates to:
+  /// **'Multiple Counters'**
+  String get multipleCounters;
+
+  /// No description provided for @active.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get active;
+
+  /// No description provided for @morningEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning & Evening'**
+  String get morningEvening;
+
+  /// No description provided for @protection.
+  ///
+  /// In en, this message translates to:
+  /// **'Protection'**
+  String get protection;
+
+  /// No description provided for @needsWishes.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs & Wishes'**
+  String get needsWishes;
+
+  /// No description provided for @forgiveness.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgiveness'**
+  String get forgiveness;
+
+  /// No description provided for @parentsFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Parents & Family'**
+  String get parentsFamily;
+
+  /// No description provided for @noDuasInCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'No duas in this category yet'**
+  String get noDuasInCategory;
+
+  /// No description provided for @hijri.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri'**
+  String get hijri;
+
+  /// No description provided for @gregorian.
+  ///
+  /// In en, this message translates to:
+  /// **'Gregorian'**
+  String get gregorian;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @islamicEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Islamic Events'**
+  String get islamicEvents;
+
+  /// No description provided for @islamicNewYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Islamic New Year'**
+  String get islamicNewYear;
+
+  /// No description provided for @taziyah.
+  ///
+  /// In en, this message translates to:
+  /// **'Taziyah'**
+  String get taziyah;
+
+  /// No description provided for @ashura.
+  ///
+  /// In en, this message translates to:
+  /// **'Ashura'**
+  String get ashura;
+
+  /// No description provided for @arbaeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Arbaeen'**
+  String get arbaeen;
+
+  /// No description provided for @eidMiladUnNabi.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid Milad un Nabi ﷺ'**
+  String get eidMiladUnNabi;
+
+  /// No description provided for @ursGhausUlAzam.
+  ///
+  /// In en, this message translates to:
+  /// **'Urs Ghaus ul Azam'**
+  String get ursGhausUlAzam;
+
+  /// No description provided for @startOfRajab.
+  ///
+  /// In en, this message translates to:
+  /// **'Start of Rajab'**
+  String get startOfRajab;
+
+  /// No description provided for @shabEMeraj.
+  ///
+  /// In en, this message translates to:
+  /// **'Shab-e-Meraj'**
+  String get shabEMeraj;
+
+  /// No description provided for @shabEBaraat.
+  ///
+  /// In en, this message translates to:
+  /// **'Shab-e-Barat'**
+  String get shabEBaraat;
+
+  /// No description provided for @ramadanBegins.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan Begins'**
+  String get ramadanBegins;
+
+  /// No description provided for @laylatulQadr.
+  ///
+  /// In en, this message translates to:
+  /// **'Laylatul Qadr'**
+  String get laylatulQadr;
+
+  /// No description provided for @eidUlFitr.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid ul Fitr'**
+  String get eidUlFitr;
+
+  /// No description provided for @dhulQadahBegins.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhul Qadah Begins'**
+  String get dhulQadahBegins;
+
+  /// No description provided for @dhulHijjahBegins.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhul Hijjah Begins'**
+  String get dhulHijjahBegins;
+
+  /// No description provided for @yaumAlTarwiyah.
+  ///
+  /// In en, this message translates to:
+  /// **'Yaum al-Tarwiyah'**
+  String get yaumAlTarwiyah;
+
+  /// No description provided for @yaumAlArafah.
+  ///
+  /// In en, this message translates to:
+  /// **'Yaum al-Arafah'**
+  String get yaumAlArafah;
+
+  /// No description provided for @eidUlAdha.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid ul Adha'**
+  String get eidUlAdha;
+
+  /// No description provided for @eidAlGhadir.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid al-Ghadir'**
+  String get eidAlGhadir;
+
+  /// No description provided for @ursDataGanjBakhsh.
+  ///
+  /// In en, this message translates to:
+  /// **'Urs Data Ganj Bakhsh'**
+  String get ursDataGanjBakhsh;
+
+  /// No description provided for @ursAalaHazrat.
+  ///
+  /// In en, this message translates to:
+  /// **'Urs Aala Hazrat'**
+  String get ursAalaHazrat;
+
+  /// No description provided for @ursKhwajaMoinuddinChishti.
+  ///
+  /// In en, this message translates to:
+  /// **'Urs Khwaja Moinuddin Chishti'**
+  String get ursKhwajaMoinuddinChishti;
+
+  /// No description provided for @giyarweenSharif.
+  ///
+  /// In en, this message translates to:
+  /// **'Giyarween Sharif'**
+  String get giyarweenSharif;
+
+  /// No description provided for @ursBibiFatima.
+  ///
+  /// In en, this message translates to:
+  /// **'Urs Bibi Fatima'**
+  String get ursBibiFatima;
+
+  /// No description provided for @martyrdomImamHussain.
+  ///
+  /// In en, this message translates to:
+  /// **'Martyrdom of Imam Hussain'**
+  String get martyrdomImamHussain;
+
+  /// No description provided for @dayBeforeAshura.
+  ///
+  /// In en, this message translates to:
+  /// **'Day before Ashura'**
+  String get dayBeforeAshura;
+
+  /// No description provided for @fortyDaysAfterAshura.
+  ///
+  /// In en, this message translates to:
+  /// **'40 days after Ashura'**
+  String get fortyDaysAfterAshura;
+
+  /// No description provided for @birthOfProphet.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth of Prophet Muhammad ﷺ'**
+  String get birthOfProphet;
+
+  /// No description provided for @hazratAbdulQadirJilani.
+  ///
+  /// In en, this message translates to:
+  /// **'Hazrat Abdul Qadir Jilani'**
+  String get hazratAbdulQadirJilani;
+
+  /// No description provided for @sacredMonthBegins.
+  ///
+  /// In en, this message translates to:
+  /// **'Sacred month begins'**
+  String get sacredMonthBegins;
+
+  /// No description provided for @nightOfAscension.
+  ///
+  /// In en, this message translates to:
+  /// **'Night of Ascension'**
+  String get nightOfAscension;
+
+  /// No description provided for @nightOfForgiveness.
+  ///
+  /// In en, this message translates to:
+  /// **'Night of Forgiveness'**
+  String get nightOfForgiveness;
+
+  /// No description provided for @firstFast.
+  ///
+  /// In en, this message translates to:
+  /// **'First fast'**
+  String get firstFast;
+
+  /// No description provided for @nightOfPower.
+  ///
+  /// In en, this message translates to:
+  /// **'Night of Power'**
+  String get nightOfPower;
+
+  /// No description provided for @festivalBreakingFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Festival of Breaking Fast'**
+  String get festivalBreakingFast;
+
+  /// No description provided for @sacredMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Sacred month'**
+  String get sacredMonth;
+
+  /// No description provided for @hajjSeason.
+  ///
+  /// In en, this message translates to:
+  /// **'Hajj season'**
+  String get hajjSeason;
+
+  /// No description provided for @hajjBegins.
+  ///
+  /// In en, this message translates to:
+  /// **'Hajj begins'**
+  String get hajjBegins;
+
+  /// No description provided for @dayOfArafah.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of Arafah'**
+  String get dayOfArafah;
+
+  /// No description provided for @festivalOfSacrifice.
+  ///
+  /// In en, this message translates to:
+  /// **'Festival of Sacrifice'**
+  String get festivalOfSacrifice;
+
+  /// No description provided for @eventOfGhadirKhumm.
+  ///
+  /// In en, this message translates to:
+  /// **'Event of Ghadir Khumm'**
+  String get eventOfGhadirKhumm;
+
+  /// No description provided for @hazratAliHujwiri.
+  ///
+  /// In en, this message translates to:
+  /// **'Hazrat Ali Hujwiri (Data Sahib)'**
+  String get hazratAliHujwiri;
+
+  /// No description provided for @imamAhmadRazaKhan.
+  ///
+  /// In en, this message translates to:
+  /// **'Imam Ahmad Raza Khan Barelvi'**
+  String get imamAhmadRazaKhan;
+
+  /// No description provided for @gharibNawaz.
+  ///
+  /// In en, this message translates to:
+  /// **'Gharib Nawaz Ajmer Sharif'**
+  String get gharibNawaz;
+
+  /// No description provided for @daughterOfProphet.
+  ///
+  /// In en, this message translates to:
+  /// **'Daughter of Prophet ﷺ'**
+  String get daughterOfProphet;
+
+  /// No description provided for @arabicFont.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic Font'**
+  String get arabicFont;
+
+  /// No description provided for @quranFont.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran Font'**
+  String get quranFont;
+
+  /// No description provided for @audioSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio Settings'**
+  String get audioSettings;
+
+  /// No description provided for @masterVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Master Volume'**
+  String get masterVolume;
+
+  /// No description provided for @adhanVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhan Volume'**
+  String get adhanVolume;
+
+  /// No description provided for @azkarVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Azkar Volume'**
+  String get azkarVolume;
+
+  /// No description provided for @tasbihVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasbih Volume'**
+  String get tasbihVolume;
+
+  /// No description provided for @adhanEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhan Audio'**
+  String get adhanEnabled;
+
+  /// No description provided for @adhanEnabledDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable/disable adhan audio playback'**
+  String get adhanEnabledDesc;
+
+  /// No description provided for @azkarEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Azkar Audio'**
+  String get azkarEnabled;
+
+  /// No description provided for @azkarEnabledDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable/disable azkar audio playback'**
+  String get azkarEnabledDesc;
+
+  /// No description provided for @tasbihEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasbih Audio'**
+  String get tasbihEnabled;
+
+  /// No description provided for @tasbihEnabledDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable/disable tasbih audio feedback'**
+  String get tasbihEnabledDesc;
+
+  /// No description provided for @adhanSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhan Sound'**
+  String get adhanSound;
+
+  /// No description provided for @playInBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Play in Background'**
+  String get playInBackground;
+
+  /// No description provided for @playInBackgroundDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue audio when app is minimized'**
+  String get playInBackgroundDesc;
+
+  /// No description provided for @privacySecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy & Security'**
+  String get privacySecurity;
+
+  /// No description provided for @appLock.
+  ///
+  /// In en, this message translates to:
+  /// **'App Lock'**
+  String get appLock;
+
+  /// No description provided for @changePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Change PIN'**
+  String get changePin;
+
+  /// No description provided for @changePinDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your app lock PIN'**
+  String get changePinDesc;
+
+  /// No description provided for @biometricLock.
+  ///
+  /// In en, this message translates to:
+  /// **'Biometric Lock'**
+  String get biometricLock;
+
+  /// No description provided for @autoLockTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto Lock Timeout'**
+  String get autoLockTimeout;
+
+  /// No description provided for @setPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Set PIN'**
+  String get setPin;
+
+  /// No description provided for @enterPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter PIN'**
+  String get enterPin;
+
+  /// No description provided for @confirmPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm PIN'**
+  String get confirmPin;
+
+  /// No description provided for @enterCurrentPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Current PIN'**
+  String get enterCurrentPin;
+
+  /// No description provided for @pin.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN'**
+  String get pin;
+
+  /// No description provided for @pinsDoNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'PINs do not match'**
+  String get pinsDoNotMatch;
+
+  /// No description provided for @pinSetSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN set successfully'**
+  String get pinSetSuccess;
+
+  /// No description provided for @pinRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN removed'**
+  String get pinRemoved;
+
+  /// No description provided for @pinChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN changed successfully'**
+  String get pinChanged;
+
+  /// No description provided for @invalidPinChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid PIN or PINs do not match'**
+  String get invalidPinChange;
+
+  /// No description provided for @incorrectPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect PIN'**
+  String get incorrectPin;
+
+  /// No description provided for @removePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove PIN'**
+  String get removePin;
+
+  /// No description provided for @shareBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Backup'**
+  String get shareBackup;
+
+  /// No description provided for @shareBackupDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Share backup file via other apps'**
+  String get shareBackupDesc;
+
+  /// No description provided for @manageBackups.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage Backups'**
+  String get manageBackups;
+
+  /// No description provided for @manageBackupsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'View and delete local backup files'**
+  String get manageBackupsDesc;
+
+  /// No description provided for @autoBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto Backup'**
+  String get autoBackup;
+
+  /// No description provided for @enabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Enabled'**
+  String get enabled;
+
+  /// No description provided for @disabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Disabled'**
+  String get disabled;
+
+  /// No description provided for @tasbihSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasbih Settings'**
+  String get tasbihSettings;
+
+  /// No description provided for @hapticFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Haptic Feedback'**
+  String get hapticFeedback;
+
+  /// No description provided for @hapticFeedbackDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibration on tasbih count'**
+  String get hapticFeedbackDesc;
+
+  /// No description provided for @sound.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound'**
+  String get sound;
+
+  /// No description provided for @soundDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio feedback on tasbih count'**
+  String get soundDesc;
+
+  /// No description provided for @keepScreenOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Screen On'**
+  String get keepScreenOn;
+
+  /// No description provided for @keepScreenOnDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Prevent screen timeout during tasbih'**
+  String get keepScreenOnDesc;
+
+  /// No description provided for @remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get remove;
+
+  /// No description provided for @currentPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Current PIN'**
+  String get currentPin;
+
+  /// No description provided for @newPin.
+  ///
+  /// In en, this message translates to:
+  /// **'New PIN'**
+  String get newPin;
+
+  /// No description provided for @noBackupsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No backups found'**
+  String get noBackupsFound;
+
+  /// No description provided for @clearAllDataFinalConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'This will permanently delete ALL your data. This action cannot be undone.'**
+  String get clearAllDataFinalConfirm;
+
+  /// No description provided for @allDataCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'All data has been cleared'**
+  String get allDataCleared;
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// No description provided for @chartComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart coming soon'**
+  String get chartComingSoon;
+
+  /// No description provided for @noDataAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No data available'**
+  String get noDataAvailable;
+
+  /// No description provided for @totalExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Expenses'**
+  String get totalExpenses;
+
+  /// No description provided for @expenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get expenses;
+
+  /// No description provided for @tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get tasks;
+
+  /// No description provided for @water.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get water;
+
+  /// No description provided for @weeklyProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly Progress'**
+  String get weeklyProgress;
+
+  /// No description provided for @week.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get week;
+
+  /// No description provided for @noExpenseData.
+  ///
+  /// In en, this message translates to:
+  /// **'No expense data available'**
+  String get noExpenseData;
+
+  /// No description provided for @moneyTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Money Taken'**
+  String get moneyTaken;
+
+  /// No description provided for @dueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due Date'**
+  String get dueDate;
+
+  /// No description provided for @notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get notes;
+
+  /// No description provided for @taskCompletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Task Completion'**
+  String get taskCompletion;
+
+  /// No description provided for @waterIntake.
+  ///
+  /// In en, this message translates to:
+  /// **'Water Intake'**
+  String get waterIntake;
+
+  /// No description provided for @waterStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Water Streak'**
+  String get waterStreak;
+
+  /// No description provided for @exerciseStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise Streak'**
+  String get exerciseStreak;
+
+  /// No description provided for @prayerStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer Streak'**
+  String get prayerStreak;
+
+  /// No description provided for @fastingStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting Streak'**
+  String get fastingStreak;
+
+  /// No description provided for @tasbihStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasbih Streak'**
+  String get tasbihStreak;
+
+  /// No description provided for @totalDhikr.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Dhikr'**
+  String get totalDhikr;
+
+  /// No description provided for @streak.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak'**
+  String get streak;
+
+  /// No description provided for @weeklyTrend.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly Trend'**
+  String get weeklyTrend;
+
+  /// No description provided for @fasts.
+  ///
+  /// In en, this message translates to:
+  /// **'fasts'**
+  String get fasts;
+
+  /// No description provided for @quranProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran Progress'**
+  String get quranProgress;
+
+  /// No description provided for @bookmarksSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmarks Saved'**
+  String get bookmarksSaved;
+
+  /// No description provided for @prayerCompletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer Completion'**
+  String get prayerCompletion;
+
+  /// No description provided for @fastingCompletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting Completion'**
+  String get fastingCompletion;
+
+  /// No description provided for @todo.
+  ///
+  /// In en, this message translates to:
+  /// **'To-Do'**
+  String get todo;
+
+  /// No description provided for @timer.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer'**
+  String get timer;
+
+  /// No description provided for @sleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get sleep;
+
+  /// No description provided for @medicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine'**
+  String get medicine;
+
+  /// No description provided for @loans.
+  ///
+  /// In en, this message translates to:
+  /// **'Loans'**
+  String get loans;
+
+  /// No description provided for @worldly.
+  ///
+  /// In en, this message translates to:
+  /// **'Worldly Life'**
+  String get worldly;
+
+  /// No description provided for @pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get pending;
+
+  /// No description provided for @completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get completed;
+
+  /// No description provided for @pendingTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending Tasks'**
+  String get pendingTasks;
+
+  /// No description provided for @completedTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed Tasks'**
+  String get completedTasks;
+
+  /// No description provided for @noTodosYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks yet'**
+  String get noTodosYet;
+
+  /// No description provided for @addTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Task'**
+  String get addTodo;
+
+  /// No description provided for @editTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Task'**
+  String get editTodo;
+
+  /// No description provided for @title.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get title;
+
+  /// No description provided for @none.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get none;
+
+  /// No description provided for @priority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get priority;
+
+  /// No description provided for @low.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get low;
+
+  /// No description provided for @medium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get medium;
+
+  /// No description provided for @high.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get high;
+
+  /// No description provided for @pomodoro.
+  ///
+  /// In en, this message translates to:
+  /// **'Pomodoro'**
+  String get pomodoro;
+
+  /// No description provided for @shortBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Short Break'**
+  String get shortBreak;
+
+  /// No description provided for @longBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Long Break'**
+  String get longBreak;
+
+  /// No description provided for @custom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get custom;
+
+  /// No description provided for @running.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get running;
+
+  /// No description provided for @finished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get finished;
+
+  /// No description provided for @tapToStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to Start'**
+  String get tapToStart;
+
+  /// No description provided for @reset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get reset;
+
+  /// No description provided for @pause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get pause;
+
+  /// No description provided for @start.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get start;
+
+  /// No description provided for @customTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Timer'**
+  String get customTimer;
+
+  /// No description provided for @todayEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Entries'**
+  String get todayEntries;
+
+  /// No description provided for @totalMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Minutes'**
+  String get totalMinutes;
+
+  /// No description provided for @caloriesBurned.
+  ///
+  /// In en, this message translates to:
+  /// **'Calories Burned'**
+  String get caloriesBurned;
+
+  /// No description provided for @todayWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Workouts'**
+  String get todayWorkouts;
+
+  /// No description provided for @addExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Exercise'**
+  String get addExercise;
+
+  /// No description provided for @editExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Exercise'**
+  String get editExercise;
+
+  /// No description provided for @type.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get type;
+
+  /// No description provided for @calories.
+  ///
+  /// In en, this message translates to:
+  /// **'Calories'**
+  String get calories;
+
+  /// No description provided for @totalSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Sleep'**
+  String get totalSleep;
+
+  /// No description provided for @target.
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get target;
+
+  /// No description provided for @sleepRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep Records'**
+  String get sleepRecords;
+
+  /// No description provided for @addSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Sleep'**
+  String get addSleep;
+
+  /// No description provided for @editSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Sleep'**
+  String get editSleep;
+
+  /// No description provided for @sleepTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep Time'**
+  String get sleepTime;
+
+  /// No description provided for @wakeTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Wake Time'**
+  String get wakeTime;
+
+  /// No description provided for @todayMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Medicines'**
+  String get todayMedicines;
+
+  /// No description provided for @addMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Medicine'**
+  String get addMedicine;
+
+  /// No description provided for @editMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Medicine'**
+  String get editMedicine;
+
+  /// No description provided for @name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get name;
+
+  /// No description provided for @dosage.
+  ///
+  /// In en, this message translates to:
+  /// **'Dosage'**
+  String get dosage;
+
+  /// No description provided for @time.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get time;
+
+  /// No description provided for @frequencyHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency (Hours)'**
+  String get frequencyHours;
+
+  /// No description provided for @hours.
+  ///
+  /// In en, this message translates to:
+  /// **'hours'**
+  String get hours;
+
+  /// No description provided for @todayExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Expenses'**
+  String get todayExpenses;
+
+  /// No description provided for @byCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'By Category'**
+  String get byCategory;
+
+  /// No description provided for @allExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'All Expenses'**
+  String get allExpenses;
+
+  /// No description provided for @addExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Expense'**
+  String get addExpense;
+
+  /// No description provided for @editExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Expense'**
+  String get editExpense;
+
+  /// No description provided for @amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get amount;
+
+  /// No description provided for @category.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get category;
+
+  /// No description provided for @moneyGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'Money Given'**
+  String get moneyGiven;
+
+  /// No description provided for @moneyGivenList.
+  ///
+  /// In en, this message translates to:
+  /// **'Money Given List'**
+  String get moneyGivenList;
+
+  /// No description provided for @moneyTakenList.
+  ///
+  /// In en, this message translates to:
+  /// **'Money Taken List'**
+  String get moneyTakenList;
+
+  /// No description provided for @remaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining'**
+  String get remaining;
+
+  /// No description provided for @personName.
+  ///
+  /// In en, this message translates to:
+  /// **'Person Name'**
+  String get personName;
+
+  /// No description provided for @totalAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Amount'**
+  String get totalAmount;
+
+  /// No description provided for @paidAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid Amount'**
+  String get paidAmount;
+
+  /// No description provided for @addLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Loan'**
+  String get addLoan;
+
+  /// No description provided for @editLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Loan'**
+  String get editLoan;
+
+  /// No description provided for @set.
+  ///
+  /// In en, this message translates to:
+  /// **'Set'**
+  String get set;
+
+  /// No description provided for @taken.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken'**
+  String get taken;
+
+  /// No description provided for @reports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get reports;
+
+  /// No description provided for @muhasaba.
+  ///
+  /// In en, this message translates to:
+  /// **'Muhasaba'**
+  String get muhasaba;
+
+  /// No description provided for @weeklyReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly Report'**
+  String get weeklyReport;
+
+  /// No description provided for @monthlyReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Report'**
+  String get monthlyReport;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

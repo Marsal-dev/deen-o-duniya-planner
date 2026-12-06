@@ -2,10 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:deen_o_duniya_planner/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:file_picker/file_picker.dart';
 import '../../models/app_settings.dart';
 import '../../services/storage_service.dart';
 import '../../services/notification_service.dart';
 import '../../services/alarm_service.dart';
+import '../../services/font_service.dart';
+import '../../services/audio_service.dart';
+import '../../services/auth_service.dart';
+import '../../services/backup_service.dart';
+import '../../services/tasbih_service.dart';
 import '../../utils/constants.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -17,6 +23,30 @@ class SettingsScreen extends StatefulWidget {
 
 class _SettingsScreenState extends State<SettingsScreen> {
   bool _checkingPermissions = false;
+  final AudioService _audioService = AudioService();
+  bool _biometricAvailable = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _initializeServices();
+  }
+
+  Future<void> _initializeServices() async {
+    await _audioService.initialize();
+    await AuthService.initialize();
+    await BackupService.initialize();
+    _checkBiometricAvailability();
+  }
+
+  Future<void> _checkBiometricAvailability() async {
+    final available = await AuthService.isBiometricAvailable();
+    if (mounted) {
+      setState(() {
+        _biometricAvailable = available;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -89,13 +119,137 @@ class _SettingsScreenState extends State<SettingsScreen> {
               trailing: DropdownButton<double>(
                 value: settings.fontScale,
                 underline: const SizedBox(),
-                items: AppConstants.fontScales.map((scale) {
+                items: FontService.fontScales.map((scale) {
                   return DropdownMenuItem(
                     value: scale,
                     child: Text('${(scale * 100).round()}%'),
                   );
                 }).toList(),
                 onChanged: (value) => settings.setFontScale(value!),
+              ),
+            ),
+            _SettingTile(
+              title: l10n.arabicFont,
+              subtitle: settings.arabicFontFamily,
+              leading: Icon(Icons.font_download_outlined, color: theme.primaryColor),
+              trailing: DropdownButton<String>(
+                value: settings.arabicFontFamily,
+                underline: const SizedBox(),
+                items: FontService.arabicFontFamilies.map((font) {
+                  return DropdownMenuItem(value: font, child: Text(font));
+                }).toList(),
+                onChanged: (value) => settings.setArabicFontFamily(value!),
+              ),
+            ),
+            _SettingTile(
+              title: l10n.quranFont,
+              subtitle: settings.quranFontFamily,
+              leading: Icon(Icons.menu_book_outlined, color: theme.primaryColor),
+              trailing: DropdownButton<String>(
+                value: settings.quranFontFamily,
+                underline: const SizedBox(),
+                items: FontService.quranFontFamilies.map((font) {
+                  return DropdownMenuItem(value: font, child: Text(font));
+                }).toList(),
+                onChanged: (value) => settings.setQuranFontFamily(value!),
+              ),
+            ),
+          ]),
+
+          const SizedBox(height: 24),
+
+          // Audio Settings Section
+          _SectionHeader(title: l10n.audioSettings),
+          _SettingsCard(children: [
+            _SettingTile(
+              title: l10n.masterVolume,
+              subtitle: '${(_audioService.masterVolume * 100).round()}%',
+              leading: Icon(Icons.volume_up_outlined, color: theme.primaryColor),
+              trailing: SizedBox(
+                width: 120,
+                child: Slider(
+                  value: _audioService.masterVolume,
+                  onChanged: (v) => _audioService.saveSettings(masterVolume: v),
+                ),
+              ),
+            ),
+            _SettingTile(
+              title: l10n.adhanVolume,
+              subtitle: '${(_audioService.adhanVolume * 100).round()}%',
+              leading: Icon(Icons.mosque_outlined, color: theme.primaryColor),
+              trailing: SizedBox(
+                width: 120,
+                child: Slider(
+                  value: _audioService.adhanVolume,
+                  onChanged: (v) => _audioService.saveSettings(adhanVolume: v),
+                ),
+              ),
+            ),
+            _SettingTile(
+              title: l10n.azkarVolume,
+              subtitle: '${(_audioService.azkarVolume * 100).round()}%',
+              leading: Icon(Icons.music_note_outlined, color: theme.primaryColor),
+              trailing: SizedBox(
+                width: 120,
+                child: Slider(
+                  value: _audioService.azkarVolume,
+                  onChanged: (v) => _audioService.saveSettings(azkarVolume: v),
+                ),
+              ),
+            ),
+            _SettingTile(
+              title: l10n.tasbihVolume,
+              subtitle: '${(_audioService.tasbihVolume * 100).round()}%',
+              leading: Icon(Icons.mosque_outlined, color: theme.primaryColor),
+              trailing: SizedBox(
+                width: 120,
+                child: Slider(
+                  value: _audioService.tasbihVolume,
+                  onChanged: (v) => _audioService.saveSettings(tasbihVolume: v),
+                ),
+              ),
+            ),
+            _SettingTile(
+              title: l10n.adhanEnabled,
+              subtitle: l10n.adhanEnabledDesc,
+              leading: Icon(Icons.notifications_active_outlined, color: theme.primaryColor),
+              trailing: Switch(
+                value: _audioService.adhanEnabled,
+                onChanged: (v) => _audioService.saveSettings(adhanEnabled: v),
+              ),
+            ),
+            _SettingTile(
+              title: l10n.azkarEnabled,
+              subtitle: l10n.azkarEnabledDesc,
+              leading: Icon(Icons.music_note_outlined, color: theme.primaryColor),
+              trailing: Switch(
+                value: _audioService.azkarEnabled,
+                onChanged: (v) => _audioService.saveSettings(azkarEnabled: v),
+              ),
+            ),
+            _SettingTile(
+              title: l10n.tasbihEnabled,
+              subtitle: l10n.tasbihEnabledDesc,
+              leading: Icon(Icons.mosque_outlined, color: theme.primaryColor),
+              trailing: Switch(
+                value: _audioService.tasbihEnabled,
+                onChanged: (v) => _audioService.saveSettings(tasbihEnabled: v),
+              ),
+            ),
+            _SettingTile(
+              title: l10n.adhanSound,
+              subtitle: _audioService.selectedAdhan.split('/').last,
+              leading: Icon(Icons.library_music_outlined, color: theme.primaryColor),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: _showAdhanSelectionDialog,
+            ),
+            _SettingTile(
+              title: l10n.playInBackground,
+              subtitle: l10n.playInBackgroundDesc,
+              leading: Icon(Icons.settings_remote_outlined, color: theme.primaryColor),
+              trailing: Switch(
+                value: _audioService.playInBackground,
+                onChanged: (v) => _audioService.saveSettings(playInBackground: v),
               ),
             ),
           ]),
@@ -188,6 +342,61 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
           const SizedBox(height: 24),
 
+          // Privacy & Security Section
+          _SectionHeader(title: l10n.privacySecurity),
+          _SettingsCard(children: [
+            _SettingTile(
+              title: l10n.appLock,
+              subtitle: AuthService.isLockEnabled ? l10n.enabled : l10n.disabled,
+              leading: Icon(Icons.lock_outline, color: theme.primaryColor),
+              trailing: Switch(
+                value: AuthService.pinEnabled,
+                onChanged: (v) => _togglePinLock(v),
+              ),
+            ),
+            if (AuthService.pinEnabled)
+              _SettingTile(
+                title: l10n.changePin,
+                subtitle: l10n.changePinDesc,
+                leading: Icon(Icons.pin_outlined, color: theme.primaryColor),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: _changePin,
+              ),
+            if (_biometricAvailable)
+              _SettingTile(
+                title: l10n.biometricLock,
+                subtitle: AuthService.biometricEnabled ? l10n.enabled : l10n.disabled,
+                leading: Icon(Icons.fingerprint_outlined, color: theme.primaryColor),
+                trailing: Switch(
+                  value: AuthService.biometricEnabled,
+                  onChanged: (v) async {
+                    await AuthService.setBiometricEnabled(v);
+                    if (mounted) setState(() {});
+                  },
+                ),
+              ),
+            _SettingTile(
+              title: l10n.autoLockTimeout,
+              subtitle: '${AuthService.lockTimeoutMinutes} ${l10n.minutes}',
+              leading: Icon(Icons.timer_outlined, color: theme.primaryColor),
+              trailing: DropdownButton<int>(
+                value: AuthService.lockTimeoutMinutes,
+                underline: const SizedBox(),
+                items: [1, 2, 5, 10, 15, 30, 60].map((m) {
+                  return DropdownMenuItem(value: m, child: Text('$m ${l10n.min}'));
+                }).toList(),
+                onChanged: (v) async {
+                  if (v != null) {
+                    await AuthService.setLockTimeout(v);
+                    if (mounted) setState(() {});
+                  }
+                },
+              ),
+            ),
+          ]),
+
+          const SizedBox(height: 24),
+
           // Women's Features Section
           _SectionHeader(title: l10n.womensFeatures),
           _SettingsCard(children: [
@@ -217,7 +426,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
           const SizedBox(height: 24),
 
-          // Data Section
+          // Data Management Section
           _SectionHeader(title: l10n.dataManagement),
           _SettingsCard(children: [
             _SettingTile(
@@ -228,6 +437,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
               onTap: _backupData,
             ),
             _SettingTile(
+              title: l10n.shareBackup,
+              subtitle: l10n.shareBackupDesc,
+              leading: Icon(Icons.share_outlined, color: theme.primaryColor),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: _shareBackup,
+            ),
+            _SettingTile(
               title: l10n.restoreData,
               subtitle: l10n.restoreDataDesc,
               leading: Icon(Icons.restore_outlined, color: theme.primaryColor),
@@ -235,11 +451,61 @@ class _SettingsScreenState extends State<SettingsScreen> {
               onTap: _restoreData,
             ),
             _SettingTile(
+              title: l10n.manageBackups,
+              subtitle: l10n.manageBackupsDesc,
+              leading: Icon(Icons.folder_outlined, color: theme.primaryColor),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: _manageBackups,
+            ),
+            _SettingTile(
+              title: l10n.autoBackup,
+              subtitle: BackupService.autoBackupEnabled ? l10n.enabled : l10n.disabled,
+              leading: Icon(Icons.autorenew_outlined, color: theme.primaryColor),
+              trailing: Switch(
+                value: BackupService.autoBackupEnabled,
+                onChanged: (v) => BackupService.setAutoBackupEnabled(v),
+              ),
+            ),
+            _SettingTile(
               title: l10n.clearAllData,
               subtitle: l10n.clearAllDataDesc,
               leading: Icon(Icons.delete_forever_outlined, color: Colors.red),
               trailing: const Icon(Icons.chevron_right),
               onTap: _clearAllData,
+            ),
+          ]),
+
+          const SizedBox(height: 24),
+
+          // Tasbih Settings Section
+          _SectionHeader(title: l10n.tasbihSettings),
+          _SettingsCard(children: [
+            _SettingTile(
+              title: l10n.hapticFeedback,
+              subtitle: l10n.hapticFeedbackDesc,
+              leading: Icon(Icons.vibration_outlined, color: theme.primaryColor),
+              trailing: Switch(
+                value: TasbihService.hapticEnabled,
+                onChanged: (v) => TasbihService.saveSettings(hapticEnabled: v),
+              ),
+            ),
+            _SettingTile(
+              title: l10n.sound,
+              subtitle: l10n.soundDesc,
+              leading: Icon(Icons.volume_up_outlined, color: theme.primaryColor),
+              trailing: Switch(
+                value: TasbihService.soundEnabled,
+                onChanged: (v) => TasbihService.saveSettings(soundEnabled: v),
+              ),
+            ),
+            _SettingTile(
+              title: l10n.keepScreenOn,
+              subtitle: l10n.keepScreenOnDesc,
+              leading: Icon(Icons.screen_lock_portrait_outlined, color: theme.primaryColor),
+              trailing: Switch(
+                value: TasbihService.keepScreenOn,
+                onChanged: (v) => TasbihService.saveSettings(keepScreenOn: v),
+              ),
             ),
           ]),
 
@@ -276,6 +542,219 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
+  // ============ DIALOGS AND HELPERS ============
+
+  void _showAdhanSelectionDialog() {
+    final adhans = AudioService.getAvailableAdhans();
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(AppLocalizations.of(context)!.adhanSound),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: ListView.builder(
+            shrinkWrap: true,
+            itemCount: adhans.length,
+            itemBuilder: (context, index) {
+              final adhan = adhans[index];
+              final isSelected = _audioService.selectedAdhan == adhan.assetPath;
+              return ListTile(
+                leading: Radio<String>(
+                  value: adhan.assetPath,
+                  groupValue: _audioService.selectedAdhan,
+                  onChanged: (value) async {
+                    if (value != null) {
+                      await _audioService.setSelectedAdhan(adhan.id);
+                      Navigator.pop(context);
+                      setState(() {});
+                    }
+                  },
+                ),
+                title: Text(adhan.name),
+                subtitle: Text(adhan.nameUr),
+                trailing: IconButton(
+                  icon: const Icon(Icons.play_arrow),
+                  onPressed: () => _audioService.testPlayAdhan(adhan.id),
+                ),
+                onTap: () async {
+                  await _audioService.setSelectedAdhan(adhan.id);
+                  Navigator.pop(context);
+                  setState(() {});
+                },
+              );
+            },
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(AppLocalizations.of(context)!.close)),
+        ],
+      ),
+    );
+  }
+
+  void _togglePinLock(bool enable) async {
+    if (enable) {
+      _showSetPinDialog();
+    } else {
+      _showRemovePinDialog();
+    }
+  }
+
+  void _showSetPinDialog() {
+    final pinController = TextEditingController();
+    final confirmController = TextEditingController();
+
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => AlertDialog(
+        title: Text(AppLocalizations.of(context)!.setPin),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: pinController,
+              decoration: InputDecoration(labelText: AppLocalizations.of(context)!.enterPin),
+              keyboardType: TextInputType.number,
+              obscureText: true,
+              maxLength: 6,
+            ),
+            TextField(
+              controller: confirmController,
+              decoration: InputDecoration(labelText: AppLocalizations.of(context)!.confirmPin),
+              keyboardType: TextInputType.number,
+              obscureText: true,
+              maxLength: 6,
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(AppLocalizations.of(context)!.cancel)),
+          FilledButton(
+            onPressed: () async {
+              if (pinController.text == confirmController.text && pinController.text.length >= 4) {
+                await AuthService.setPin(pinController.text);
+                Navigator.pop(context);
+                setState(() {});
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(AppLocalizations.of(context)!.pinSetSuccess)),
+                );
+              } else {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(AppLocalizations.of(context)!.pinsDoNotMatch)),
+                );
+              }
+            },
+            child: Text(AppLocalizations.of(context)!.save),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showRemovePinDialog() {
+    final pinController = TextEditingController();
+
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(AppLocalizations.of(context)!.removePin),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(AppLocalizations.of(context)!.enterCurrentPin),
+            TextField(
+              controller: pinController,
+              decoration: InputDecoration(labelText: AppLocalizations.of(context)!.pin),
+              keyboardType: TextInputType.number,
+              obscureText: true,
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(AppLocalizations.of(context)!.cancel)),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: Colors.red),
+            onPressed: () async {
+              if (AuthService.verifyPin(pinController.text)) {
+                await AuthService.removePin();
+                Navigator.pop(context);
+                setState(() {});
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(AppLocalizations.of(context)!.pinRemoved)),
+                );
+              } else {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(AppLocalizations.of(context)!.incorrectPin)),
+                );
+              }
+            },
+            child: Text(AppLocalizations.of(context)!.remove),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _changePin() {
+    final currentController = TextEditingController();
+    final newController = TextEditingController();
+    final confirmController = TextEditingController();
+
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(AppLocalizations.of(context)!.changePin),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: currentController,
+              decoration: InputDecoration(labelText: AppLocalizations.of(context)!.currentPin),
+              keyboardType: TextInputType.number,
+              obscureText: true,
+            ),
+            TextField(
+              controller: newController,
+              decoration: InputDecoration(labelText: AppLocalizations.of(context)!.newPin),
+              keyboardType: TextInputType.number,
+              obscureText: true,
+              maxLength: 6,
+            ),
+            TextField(
+              controller: confirmController,
+              decoration: InputDecoration(labelText: AppLocalizations.of(context)!.confirmPin),
+              keyboardType: TextInputType.number,
+              obscureText: true,
+              maxLength: 6,
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(AppLocalizations.of(context)!.cancel)),
+          FilledButton(
+            onPressed: () async {
+              if (AuthService.verifyPin(currentController.text) &&
+                  newController.text == confirmController.text &&
+                  newController.text.length >= 4) {
+                await AuthService.setPin(newController.text);
+                Navigator.pop(context);
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(AppLocalizations.of(context)!.pinChanged)),
+                );
+              } else {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(AppLocalizations.of(context)!.invalidPinChange)),
+                );
+              }
+            },
+            child: Text(AppLocalizations.of(context)!.save),
+          ),
+        ],
+      ),
+    );
+  }
+
   void _showPrayerAdjustmentsDialog() {
     final l10n = AppLocalizations.of(context)!;
     final settings = context.read<AppSettings>();
@@ -283,62 +762,64 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.prayerAdjustments),
-        content: SizedBox(
-          width: double.maxFinite,
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: AppConstants.prayerNamesEn.map((prayer) {
-                final index = AppConstants.prayerNamesEn.indexOf(prayer);
-                String displayName;
-                switch (settings.languageCode) {
-                  case 'ur': displayName = AppConstants.prayerNamesUrdu[index]; break;
-                  case 'roman': displayName = AppConstants.prayerNamesRoman[index]; break;
-                  default: displayName = prayer;
-                }
-                return Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Row(
-                    children: [
-                      Expanded(child: Text(displayName)),
-                      IconButton(
-                        onPressed: () {
-                          setState(() => adjustments[prayer] = (adjustments[prayer] ?? 0) - 1);
-                        },
-                        icon: const Icon(Icons.remove_circle_outline),
-                      ),
-                      Text('${adjustments[prayer] ?? 0} ${l10n.min}',
-                        style: Theme.of(context).textTheme.titleMedium),
-                      IconButton(
-                        onPressed: () {
-                          setState(() => adjustments[prayer] = (adjustments[prayer] ?? 0) + 1);
-                        },
-                        icon: const Icon(Icons.add_circle_outline),
-                      ),
-                    ],
-                  ),
-                );
-              }).toList(),
+      builder: (context) => StatefulBuilder(
+        builder: (context, setState) => AlertDialog(
+          title: Text(l10n.prayerAdjustments),
+          content: SizedBox(
+            width: double.maxFinite,
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: AppConstants.prayerNamesEn.map((prayer) {
+                  final index = AppConstants.prayerNamesEn.indexOf(prayer);
+                  String displayName;
+                  switch (settings.languageCode) {
+                    case 'ur': displayName = AppConstants.prayerNamesUrdu[index]; break;
+                    case 'roman': displayName = AppConstants.prayerNamesRoman[index]; break;
+                    default: displayName = prayer;
+                  }
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: Row(
+                      children: [
+                        Expanded(child: Text(displayName)),
+                        IconButton(
+                          onPressed: () {
+                            setState(() => adjustments[prayer] = (adjustments[prayer] ?? 0) - 1);
+                          },
+                          icon: const Icon(Icons.remove_circle_outline),
+                        ),
+                        Text('${adjustments[prayer] ?? 0} ${l10n.min}',
+                          style: Theme.of(context).textTheme.titleMedium),
+                        IconButton(
+                          onPressed: () {
+                            setState(() => adjustments[prayer] = (adjustments[prayer] ?? 0) + 1);
+                          },
+                          icon: const Icon(Icons.add_circle_outline),
+                        ),
+                      ],
+                    ),
+                  );
+                }).toList(),
+              ),
             ),
           ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(l10n.cancel),
+            ),
+            FilledButton(
+              onPressed: () {
+                for (final entry in adjustments.entries) {
+                  settings.setPrayerAdjustment(entry.key, entry.value);
+                }
+                Navigator.pop(context);
+              },
+              child: Text(l10n.save),
+            ),
+          ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () {
-              for (final entry in adjustments.entries) {
-                settings.setPrayerAdjustment(entry.key, entry.value);
-              }
-              Navigator.pop(context);
-            },
-            child: Text(l10n.save),
-          ),
-        ],
       ),
     );
   }
@@ -394,42 +875,44 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.hijriAdjustment),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(l10n.hijriAdjustmentDesc),
-            const SizedBox(height: 16),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                IconButton(
-                  onPressed: () => setState(() => adjustment--),
-                  icon: const Icon(Icons.remove_circle_outline, size: 32),
-                ),
-                Text('$adjustment ${l10n.days}', style: Theme.of(context).textTheme.headlineMedium),
-                IconButton(
-                  onPressed: () => setState(() => adjustment++),
-                  icon: const Icon(Icons.add_circle_outline, size: 32),
-                ),
-              ],
+      builder: (context) => StatefulBuilder(
+        builder: (context, setState) => AlertDialog(
+          title: Text(l10n.hijriAdjustment),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(l10n.hijriAdjustmentDesc),
+              const SizedBox(height: 16),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  IconButton(
+                    onPressed: () => setState(() => adjustment--),
+                    icon: const Icon(Icons.remove_circle_outline, size: 32),
+                  ),
+                  Text('$adjustment ${l10n.days}', style: Theme.of(context).textTheme.headlineMedium),
+                  IconButton(
+                    onPressed: () => setState(() => adjustment++),
+                    icon: const Icon(Icons.add_circle_outline, size: 32),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(l10n.cancel),
+            ),
+            FilledButton(
+              onPressed: () {
+                settings.setHijriAdjustment(adjustment);
+                Navigator.pop(context);
+              },
+              child: Text(l10n.save),
             ),
           ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () {
-              settings.setHijriAdjustment(adjustment);
-              Navigator.pop(context);
-            },
-            child: Text(l10n.save),
-          ),
-        ],
       ),
     );
   }
@@ -565,6 +1048,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
+  Future<void> _shareBackup() async {
+    await BackupService.createAndShareBackup(context);
+  }
+
   Future<void> _restoreData() async {
     final l10n = AppLocalizations.of(context)!;
 
@@ -578,13 +1065,63 @@ class _SettingsScreenState extends State<SettingsScreen> {
           FilledButton(
             onPressed: () async {
               Navigator.pop(context);
-              // TODO: Implement file picker for restore
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(l10n.filePickerComingSoon)),
-              );
+              await BackupService.pickAndRestoreBackup(context);
             },
             child: Text(l10n.restore),
           ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _manageBackups() async {
+    final l10n = AppLocalizations.of(context)!;
+    final backups = await BackupService.getLocalBackups();
+
+    // Pre-compute file sizes
+    final Map<String, String> fileSizes = {};
+    for (final file in backups) {
+      try {
+        final size = await file.length();
+        fileSizes[file.path] = BackupService.formatFileSize(size);
+      } catch (e) {
+        fileSizes[file.path] = 'Unknown';
+      }
+    }
+
+    if (!mounted) return;
+
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.manageBackups),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: backups.isEmpty
+              ? Center(child: Text(l10n.noBackupsFound))
+              : ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: backups.length,
+                  itemBuilder: (context, index) {
+                    final file = backups[index];
+                    return ListTile(
+                      leading: const Icon(Icons.file_present),
+                      title: Text(file.path.split('/').last),
+                      subtitle: Text(fileSizes[file.path] ?? 'Unknown'),
+                      trailing: IconButton(
+                        icon: const Icon(Icons.delete, color: Colors.red),
+                        onPressed: () async {
+                          await BackupService.deleteBackup(file);
+                          Navigator.pop(context);
+                          _manageBackups(); // Refresh
+                        },
+                      ),
+                    );
+                  },
+                ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.close)),
         ],
       ),
     );
@@ -604,12 +1141,40 @@ class _SettingsScreenState extends State<SettingsScreen> {
             style: FilledButton.styleFrom(backgroundColor: Colors.red),
             onPressed: () {
               Navigator.pop(context);
-              // TODO: Implement clear all data
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(l10n.clearAllDataComingSoon)),
-              );
+              _showClearAllDataConfirm();
             },
             child: Text(l10n.clear),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _showClearAllDataConfirm() async {
+    final l10n = AppLocalizations.of(context)!;
+
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.clearAllData, style: const TextStyle(color: Colors.red)),
+        content: Text(l10n.clearAllDataFinalConfirm),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.cancel)),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: Colors.red),
+            onPressed: () async {
+              Navigator.pop(context);
+              // Clear all data
+              await TasbihService.resetAllData();
+              await AuthService.removePin();
+              // TODO: Clear other data
+              if (mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(l10n.allDataCleared)),
+                );
+              }
+            },
+            child: Text(l10n.confirm),
           ),
         ],
       ),

@@ -676,4 +676,730 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get continueYesterday => 'Continue from Yesterday';
+
+  @override
+  String get qiblaDirection => 'Qibla Direction';
+
+  @override
+  String get direction => 'Direction';
+
+  @override
+  String get distance => 'Distance';
+
+  @override
+  String get kaaba => 'Kaaba';
+
+  @override
+  String get makkah => 'Makkah';
+
+  @override
+  String get sunnahPrayers => 'Sunnah Prayers';
+
+  @override
+  String get viewAll => 'View All';
+
+  @override
+  String get timeRemaining => 'Time Remaining';
+
+  @override
+  String get prayerType => 'Prayer Type';
+
+  @override
+  String get rakats => 'Rakats';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get setReminder => 'Set Reminder';
+
+  @override
+  String get tasbih => 'Tasbih';
+
+  @override
+  String get duas => 'Duas';
+
+  @override
+  String get dailyAyah => 'Daily Ayah';
+
+  @override
+  String get surahs => 'Surahs';
+
+  @override
+  String get bookmarks => 'Bookmarks';
+
+  @override
+  String get noBookmarks => 'No Bookmarks Yet';
+
+  @override
+  String get bookmarksDesc => 'Bookmark verses to access them quickly';
+
+  @override
+  String get morningAzkar => 'Morning Azkar';
+
+  @override
+  String get eveningAzkar => 'Evening Azkar';
+
+  @override
+  String get sleepAzkar => 'Sleep Azkar';
+
+  @override
+  String get progress => 'Progress';
+
+  @override
+  String get complete => 'Complete';
+
+  @override
+  String get count => 'Count';
+
+  @override
+  String get play => 'Play';
+
+  @override
+  String get tasbihComplete => 'Tasbih Complete!';
+
+  @override
+  String get tapToCountLongPressReset => 'Tap to count, long press to reset';
+
+  @override
+  String get quickTargets => 'Quick Targets';
+
+  @override
+  String get multipleCounters => 'Multiple Counters';
+
+  @override
+  String get active => 'Active';
+
+  @override
+  String get morningEvening => 'Morning & Evening';
+
+  @override
+  String get protection => 'Protection';
+
+  @override
+  String get needsWishes => 'Needs & Wishes';
+
+  @override
+  String get forgiveness => 'Forgiveness';
+
+  @override
+  String get parentsFamily => 'Parents & Family';
+
+  @override
+  String get noDuasInCategory => 'No duas in this category yet';
+
+  @override
+  String get hijri => 'Hijri';
+
+  @override
+  String get gregorian => 'Gregorian';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get islamicEvents => 'Islamic Events';
+
+  @override
+  String get islamicNewYear => 'Islamic New Year';
+
+  @override
+  String get taziyah => 'Taziyah';
+
+  @override
+  String get ashura => 'Ashura';
+
+  @override
+  String get arbaeen => 'Arbaeen';
+
+  @override
+  String get eidMiladUnNabi => 'Eid Milad un Nabi ﷺ';
+
+  @override
+  String get ursGhausUlAzam => 'Urs Ghaus ul Azam';
+
+  @override
+  String get startOfRajab => 'Start of Rajab';
+
+  @override
+  String get shabEMeraj => 'Shab-e-Meraj';
+
+  @override
+  String get shabEBaraat => 'Shab-e-Barat';
+
+  @override
+  String get ramadanBegins => 'Ramadan Begins';
+
+  @override
+  String get laylatulQadr => 'Laylatul Qadr';
+
+  @override
+  String get eidUlFitr => 'Eid ul Fitr';
+
+  @override
+  String get dhulQadahBegins => 'Dhul Qadah Begins';
+
+  @override
+  String get dhulHijjahBegins => 'Dhul Hijjah Begins';
+
+  @override
+  String get yaumAlTarwiyah => 'Yaum al-Tarwiyah';
+
+  @override
+  String get yaumAlArafah => 'Yaum al-Arafah';
+
+  @override
+  String get eidUlAdha => 'Eid ul Adha';
+
+  @override
+  String get eidAlGhadir => 'Eid al-Ghadir';
+
+  @override
+  String get ursDataGanjBakhsh => 'Urs Data Ganj Bakhsh';
+
+  @override
+  String get ursAalaHazrat => 'Urs Aala Hazrat';
+
+  @override
+  String get ursKhwajaMoinuddinChishti => 'Urs Khwaja Moinuddin Chishti';
+
+  @override
+  String get giyarweenSharif => 'Giyarween Sharif';
+
+  @override
+  String get ursBibiFatima => 'Urs Bibi Fatima';
+
+  @override
+  String get martyrdomImamHussain => 'Martyrdom of Imam Hussain';
+
+  @override
+  String get dayBeforeAshura => 'Day before Ashura';
+
+  @override
+  String get fortyDaysAfterAshura => '40 days after Ashura';
+
+  @override
+  String get birthOfProphet => 'Birth of Prophet Muhammad ﷺ';
+
+  @override
+  String get hazratAbdulQadirJilani => 'Hazrat Abdul Qadir Jilani';
+
+  @override
+  String get sacredMonthBegins => 'Sacred month begins';
+
+  @override
+  String get nightOfAscension => 'Night of Ascension';
+
+  @override
+  String get nightOfForgiveness => 'Night of Forgiveness';
+
+  @override
+  String get firstFast => 'First fast';
+
+  @override
+  String get nightOfPower => 'Night of Power';
+
+  @override
+  String get festivalBreakingFast => 'Festival of Breaking Fast';
+
+  @override
+  String get sacredMonth => 'Sacred month';
+
+  @override
+  String get hajjSeason => 'Hajj season';
+
+  @override
+  String get hajjBegins => 'Hajj begins';
+
+  @override
+  String get dayOfArafah => 'Day of Arafah';
+
+  @override
+  String get festivalOfSacrifice => 'Festival of Sacrifice';
+
+  @override
+  String get eventOfGhadirKhumm => 'Event of Ghadir Khumm';
+
+  @override
+  String get hazratAliHujwiri => 'Hazrat Ali Hujwiri (Data Sahib)';
+
+  @override
+  String get imamAhmadRazaKhan => 'Imam Ahmad Raza Khan Barelvi';
+
+  @override
+  String get gharibNawaz => 'Gharib Nawaz Ajmer Sharif';
+
+  @override
+  String get daughterOfProphet => 'Daughter of Prophet ﷺ';
+
+  @override
+  String get arabicFont => 'Arabic Font';
+
+  @override
+  String get quranFont => 'Quran Font';
+
+  @override
+  String get audioSettings => 'Audio Settings';
+
+  @override
+  String get masterVolume => 'Master Volume';
+
+  @override
+  String get adhanVolume => 'Adhan Volume';
+
+  @override
+  String get azkarVolume => 'Azkar Volume';
+
+  @override
+  String get tasbihVolume => 'Tasbih Volume';
+
+  @override
+  String get adhanEnabled => 'Adhan Audio';
+
+  @override
+  String get adhanEnabledDesc => 'Enable/disable adhan audio playback';
+
+  @override
+  String get azkarEnabled => 'Azkar Audio';
+
+  @override
+  String get azkarEnabledDesc => 'Enable/disable azkar audio playback';
+
+  @override
+  String get tasbihEnabled => 'Tasbih Audio';
+
+  @override
+  String get tasbihEnabledDesc => 'Enable/disable tasbih audio feedback';
+
+  @override
+  String get adhanSound => 'Adhan Sound';
+
+  @override
+  String get playInBackground => 'Play in Background';
+
+  @override
+  String get playInBackgroundDesc => 'Continue audio when app is minimized';
+
+  @override
+  String get privacySecurity => 'Privacy & Security';
+
+  @override
+  String get appLock => 'App Lock';
+
+  @override
+  String get changePin => 'Change PIN';
+
+  @override
+  String get changePinDesc => 'Change your app lock PIN';
+
+  @override
+  String get biometricLock => 'Biometric Lock';
+
+  @override
+  String get autoLockTimeout => 'Auto Lock Timeout';
+
+  @override
+  String get setPin => 'Set PIN';
+
+  @override
+  String get enterPin => 'Enter PIN';
+
+  @override
+  String get confirmPin => 'Confirm PIN';
+
+  @override
+  String get enterCurrentPin => 'Enter Current PIN';
+
+  @override
+  String get pin => 'PIN';
+
+  @override
+  String get pinsDoNotMatch => 'PINs do not match';
+
+  @override
+  String get pinSetSuccess => 'PIN set successfully';
+
+  @override
+  String get pinRemoved => 'PIN removed';
+
+  @override
+  String get pinChanged => 'PIN changed successfully';
+
+  @override
+  String get invalidPinChange => 'Invalid PIN or PINs do not match';
+
+  @override
+  String get incorrectPin => 'Incorrect PIN';
+
+  @override
+  String get removePin => 'Remove PIN';
+
+  @override
+  String get shareBackup => 'Share Backup';
+
+  @override
+  String get shareBackupDesc => 'Share backup file via other apps';
+
+  @override
+  String get manageBackups => 'Manage Backups';
+
+  @override
+  String get manageBackupsDesc => 'View and delete local backup files';
+
+  @override
+  String get autoBackup => 'Auto Backup';
+
+  @override
+  String get enabled => 'Enabled';
+
+  @override
+  String get disabled => 'Disabled';
+
+  @override
+  String get tasbihSettings => 'Tasbih Settings';
+
+  @override
+  String get hapticFeedback => 'Haptic Feedback';
+
+  @override
+  String get hapticFeedbackDesc => 'Vibration on tasbih count';
+
+  @override
+  String get sound => 'Sound';
+
+  @override
+  String get soundDesc => 'Audio feedback on tasbih count';
+
+  @override
+  String get keepScreenOn => 'Keep Screen On';
+
+  @override
+  String get keepScreenOnDesc => 'Prevent screen timeout during tasbih';
+
+  @override
+  String get remove => 'Remove';
+
+  @override
+  String get currentPin => 'Current PIN';
+
+  @override
+  String get newPin => 'New PIN';
+
+  @override
+  String get noBackupsFound => 'No backups found';
+
+  @override
+  String get clearAllDataFinalConfirm => 'This will permanently delete ALL your data. This action cannot be undone.';
+
+  @override
+  String get allDataCleared => 'All data has been cleared';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get chartComingSoon => 'Chart coming soon';
+
+  @override
+  String get noDataAvailable => 'No data available';
+
+  @override
+  String get totalExpenses => 'Total Expenses';
+
+  @override
+  String get expenses => 'Expenses';
+
+  @override
+  String get tasks => 'Tasks';
+
+  @override
+  String get water => 'Water';
+
+  @override
+  String get weeklyProgress => 'Weekly Progress';
+
+  @override
+  String get week => 'Week';
+
+  @override
+  String get noExpenseData => 'No expense data available';
+
+  @override
+  String get moneyTaken => 'Money Taken';
+
+  @override
+  String get dueDate => 'Due Date';
+
+  @override
+  String get notes => 'Notes';
+
+  @override
+  String get taskCompletion => 'Task Completion';
+
+  @override
+  String get waterIntake => 'Water Intake';
+
+  @override
+  String get waterStreak => 'Water Streak';
+
+  @override
+  String get exerciseStreak => 'Exercise Streak';
+
+  @override
+  String get prayerStreak => 'Prayer Streak';
+
+  @override
+  String get fastingStreak => 'Fasting Streak';
+
+  @override
+  String get tasbihStreak => 'Tasbih Streak';
+
+  @override
+  String get totalDhikr => 'Total Dhikr';
+
+  @override
+  String get streak => 'Streak';
+
+  @override
+  String get weeklyTrend => 'Weekly Trend';
+
+  @override
+  String get fasts => 'fasts';
+
+  @override
+  String get quranProgress => 'Quran Progress';
+
+  @override
+  String get bookmarksSaved => 'Bookmarks Saved';
+
+  @override
+  String get prayerCompletion => 'Prayer Completion';
+
+  @override
+  String get fastingCompletion => 'Fasting Completion';
+
+  @override
+  String get todo => 'To-Do';
+
+  @override
+  String get timer => 'Timer';
+
+  @override
+  String get sleep => 'Sleep';
+
+  @override
+  String get medicine => 'Medicine';
+
+  @override
+  String get loans => 'Loans';
+
+  @override
+  String get worldly => 'Worldly Life';
+
+  @override
+  String get pending => 'Pending';
+
+  @override
+  String get completed => 'Completed';
+
+  @override
+  String get pendingTasks => 'Pending Tasks';
+
+  @override
+  String get completedTasks => 'Completed Tasks';
+
+  @override
+  String get noTodosYet => 'No tasks yet';
+
+  @override
+  String get addTodo => 'Add Task';
+
+  @override
+  String get editTodo => 'Edit Task';
+
+  @override
+  String get title => 'Title';
+
+  @override
+  String get none => 'None';
+
+  @override
+  String get priority => 'Priority';
+
+  @override
+  String get low => 'Low';
+
+  @override
+  String get medium => 'Medium';
+
+  @override
+  String get high => 'High';
+
+  @override
+  String get pomodoro => 'Pomodoro';
+
+  @override
+  String get shortBreak => 'Short Break';
+
+  @override
+  String get longBreak => 'Long Break';
+
+  @override
+  String get custom => 'Custom';
+
+  @override
+  String get running => 'Running';
+
+  @override
+  String get finished => 'Finished';
+
+  @override
+  String get tapToStart => 'Tap to Start';
+
+  @override
+  String get reset => 'Reset';
+
+  @override
+  String get pause => 'Pause';
+
+  @override
+  String get start => 'Start';
+
+  @override
+  String get customTimer => 'Custom Timer';
+
+  @override
+  String get todayEntries => 'Today\'s Entries';
+
+  @override
+  String get totalMinutes => 'Total Minutes';
+
+  @override
+  String get caloriesBurned => 'Calories Burned';
+
+  @override
+  String get todayWorkouts => 'Today\'s Workouts';
+
+  @override
+  String get addExercise => 'Add Exercise';
+
+  @override
+  String get editExercise => 'Edit Exercise';
+
+  @override
+  String get type => 'Type';
+
+  @override
+  String get calories => 'Calories';
+
+  @override
+  String get totalSleep => 'Total Sleep';
+
+  @override
+  String get target => 'Target';
+
+  @override
+  String get sleepRecords => 'Sleep Records';
+
+  @override
+  String get addSleep => 'Add Sleep';
+
+  @override
+  String get editSleep => 'Edit Sleep';
+
+  @override
+  String get sleepTime => 'Sleep Time';
+
+  @override
+  String get wakeTime => 'Wake Time';
+
+  @override
+  String get todayMedicines => 'Today\'s Medicines';
+
+  @override
+  String get addMedicine => 'Add Medicine';
+
+  @override
+  String get editMedicine => 'Edit Medicine';
+
+  @override
+  String get name => 'Name';
+
+  @override
+  String get dosage => 'Dosage';
+
+  @override
+  String get time => 'Time';
+
+  @override
+  String get frequencyHours => 'Frequency (Hours)';
+
+  @override
+  String get hours => 'hours';
+
+  @override
+  String get todayExpenses => 'Today\'s Expenses';
+
+  @override
+  String get byCategory => 'By Category';
+
+  @override
+  String get allExpenses => 'All Expenses';
+
+  @override
+  String get addExpense => 'Add Expense';
+
+  @override
+  String get editExpense => 'Edit Expense';
+
+  @override
+  String get amount => 'Amount';
+
+  @override
+  String get category => 'Category';
+
+  @override
+  String get moneyGiven => 'Money Given';
+
+  @override
+  String get moneyGivenList => 'Money Given List';
+
+  @override
+  String get moneyTakenList => 'Money Taken List';
+
+  @override
+  String get remaining => 'Remaining';
+
+  @override
+  String get personName => 'Person Name';
+
+  @override
+  String get totalAmount => 'Total Amount';
+
+  @override
+  String get paidAmount => 'Paid Amount';
+
+  @override
+  String get addLoan => 'Add Loan';
+
+  @override
+  String get editLoan => 'Edit Loan';
+
+  @override
+  String get set => 'Set';
+
+  @override
+  String get taken => 'Taken';
+
+  @override
+  String get reports => 'Reports';
+
+  @override
+  String get muhasaba => 'Muhasaba';
+
+  @override
+  String get weeklyReport => 'Weekly Report';
+
+  @override
+  String get monthlyReport => 'Monthly Report';
 }
