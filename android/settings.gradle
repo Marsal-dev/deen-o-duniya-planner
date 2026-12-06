@@ -1,0 +1,162 @@
+import groovy.json.JsonSlurper
+
+pluginManagement {
+    def localProperties = new Properties()
+    def localPropertiesFile = new File(settingsDir, 'local.properties')
+    if (localPropertiesFile.exists()) {
+        localProperties.load(new FileInputStream(localPropertiesFile))
+    }
+
+    def flutterRoot = localProperties.getProperty('flutter.sdk')
+    if (flutterRoot == null) {
+        throw new GradleException("Flutter SDK not found. Define location with flutter.sdk in the local.properties file.")
+    }
+
+    includeBuild("$flutterRoot/packages/flutter_tools/gradle")
+
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    plugins {
+        id 'dev.flutter.flutter-gradle-plugin' version '1.0.0'
+        id 'com.android.application' version '9.3.1' apply false
+    }
+}
+
+// Manually include flutter plugins as subprojects by parsing .flutter-plugins-dependencies
+// We copy each plugin's android directory to a local plugins/ folder and PATCH the build.gradle.kts
+// to use hardcoded values instead of flutter extension (which has cross-project visibility issues).
+def flutterPluginsFile = new File(settingsDir.parentFile, '.flutter-plugins-dependencies')
+def pluginNames = []
+def pluginsDir = new File(settingsDir, 'plugins')
+if (!pluginsDir.exists()) {
+    pluginsDir.mkdirs()
+}
+if (flutterPluginsFile.exists()) {
+    def jsonSlurper = new JsonSlurper()
+    def pluginsData = jsonSlurper.parseText(flutterPluginsFile.text)
+    def androidPlugins = pluginsData.plugins.android
+    if (androidPlugins) {
+        androidPlugins.each { plugin ->
+            if (plugin.native_build) {
+                def pluginDir = new File(plugin.path, 'android')
+                if (pluginDir.exists()) {
+                    def pluginName = plugin.name
+                    pluginNames.add(pluginName)
+
+                    // Copy plugin to local plugins directory
+                    def localPluginDir = new File(pluginsDir, pluginName)
+                    if (!localPluginDir.exists()) {
+                        localPluginDir.mkdirs()
+                        // Copy all files from plugin's android directory
+                        pluginDir.eachFileRecurse { file ->
+                            def relPath = file.path.substring(pluginDir.path.length() + 1)
+                            def targetFile = new File(localPluginDir, relPath)
+                            targetFile.parentFile.mkdirs()
+                            if (file.isFile()) {
+                                targetFile.bytes = file.bytes
+                            }
+                        }
+                        // Patch build.gradle.kts to replace flutter extension references with hardcoded values
+                        def buildGradleKts = new File(localPluginDir, 'build.gradle.kts')
+                        if (buildGradleKts.exists()) {
+                            def content = buildGradleKts.text
+                            // Replace flutter extension references with hardcoded values
+                            // Use compileSdk 35 to satisfy androidx.core:core-ktx:1.16.0 requirement
+                            content = content.replaceAll('flutter\\.compileSdkVersion', '35')
+                            content = content.replaceAll('flutter\\.minSdkVersion', '23')
+                            content = content.replaceAll('flutter\\.targetSdkVersion', '35')
+                            content = content.replaceAll('flutter\\.ndkVersion', '"27.0.12077973"')
+                            content = content.replaceAll('flutter\\.flutterVersionCode', '"1"')
+                            content = content.replaceAll('flutter\\.flutterVersionName', '"1.0.0"')
+                            content = content.replaceAll('flutter\\.versionCode', '1')
+                            content = content.replaceAll('flutter\\.versionName', '"1.0.0"')
+                            // Also update Java version to 17 for consistency
+                            content = content.replaceAll('JavaVersion\\.VERSION_11', 'JavaVersion.VERSION_17')
+                            content = content.replaceAll('JvmTarget\\.JVM_11', 'JvmTarget.JVM_17')
+                            buildGradleKts.write(content)
+                        }
+                        // Also patch build.gradle (Groovy DSL) if it exists
+                        def buildGradle = new File(localPluginDir, 'build.gradle')
+                        if (buildGradle.exists()) {
+                            def content = buildGradle.text
+                            content = content.replaceAll('flutter\\.compileSdkVersion', '35')
+                            content = content.replaceAll('flutter\\.minSdkVersion', '23')
+                            content = content.replaceAll('flutter\\.targetSdkVersion', '35')
+                            content = content.replaceAll('flutter\\.ndkVersion', '"27.0.12077973"')
+                            content = content.replaceAll('flutter\\.flutterVersionCode', '"1"')
+                            content = content.replaceAll('flutter\\.flutterVersionName', '"1.0.0"')
+                            content = content.replaceAll('flutter\\.versionCode', '1')
+                            content = content.replaceAll('flutter\\.versionName', '"1.0.0"')
+                            // Update Java version to 17 for plugins using Java 1.8 or 11
+                            content = content.replaceAll('sourceCompatibility\\s+JavaVersion\\.VERSION_1_8', 'sourceCompatibility = JavaVersion.VERSION_17')
+                            content = content.replaceAll('targetCompatibility\\s+JavaVersion\\.VERSION_1_8', 'targetCompatibility = JavaVersion.VERSION_17')
+                            content = content.replaceAll('sourceCompatibility\\s+JavaVersion\\.VERSION_11', 'sourceCompatibility = JavaVersion.VERSION_17')
+                            content = content.replaceAll('targetCompatibility\\s+JavaVersion\\.VERSION_11', 'targetCompatibility = JavaVersion.VERSION_17')
+                            content = content.replaceAll('jvmTarget\\s*=\\s*JvmTarget\\.JVM_11', 'jvmTarget = JvmTarget.JVM_17')
+                            // Update compileSdk to 35 if it's 34
+                            content = content.replaceAll('compileSdk\\s+34', 'compileSdk = 35')
+                            buildGradle.write(content)
+                        }
+                        // Patch AndroidManifest.xml to remove deprecated package attribute
+                        def manifestFile = new File(localPluginDir, 'src/main/AndroidManifest.xml')
+                        if (manifestFile.exists()) {
+                            def content = manifestFile.text
+                            // Remove package attribute from manifest tag
+                            content = content.replaceAll('package="[^"]+"\\s*', '')
+                            manifestFile.write(content)
+                        }
+                        // Special handling for jni plugin: copy entire src directory from plugin root
+                        if (pluginName == 'jni') {
+                            def srcDir = new File(plugin.path, 'src')
+                            if (srcDir.exists()) {
+                                def targetSrcDir = new File(localPluginDir, 'src')
+                                if (!targetSrcDir.exists()) {
+                                    targetSrcDir.mkdirs()
+                                }
+                                // Copy all files from plugin's src directory
+                                srcDir.eachFileRecurse { file ->
+                                    def relPath = file.path.substring(srcDir.path.length() + 1)
+                                    def targetFile = new File(targetSrcDir, relPath)
+                                    targetFile.parentFile.mkdirs()
+                                    if (file.isFile()) {
+                                        targetFile.bytes = file.bytes
+                                    }
+                                }
+                            }
+                            // Patch build.gradle to fix CMakeLists.txt path
+                            def jniBuildGradle = new File(localPluginDir, 'build.gradle')
+                            if (jniBuildGradle.exists()) {
+                                def jniContent = jniBuildGradle.text
+                                // Fix CMake path from "../src/CMakeLists.txt" to "src/CMakeLists.txt" (literal replacement)
+                                jniContent = jniContent.replace('path = "../src/CMakeLists.txt"', 'path = "src/CMakeLists.txt"')
+                                jniBuildGradle.write(jniContent)
+                            }
+                        }
+                        // Special handling for sqflite_android: patch Utils.java to fix compilation issues
+                        if (pluginName == 'sqflite_android') {
+                            def utilsFile = new File(localPluginDir, 'src/main/java/com/tekartik/sqflite/Utils.java')
+                            if (utilsFile.exists()) {
+                                def utilsContent = utilsFile.text
+                                // Replace BAKLAVA (API 34) with numeric value 34
+                                utilsContent = utilsContent.replaceAll('Build\\.VERSION_CODES\\.BAKLAVA', '34')
+                                // Replace Locale.of with Locale constructor
+                                utilsContent = utilsContent.replaceAll('Locale\\.of\\(language, country, variant\\)', 'new Locale(language, country, variant)')
+                                // Replace thread.threadId() with thread.getId()
+                                utilsContent = utilsContent.replaceAll('thread\\.threadId\\(\\)', 'thread.getId()')
+                                utilsFile.write(utilsContent)
+                            }
+                        }
+                    }
+
+                    include ":$pluginName"
+                    project(":$pluginName").projectDir = localPluginDir
+                }
+            }
+        }
+    }
+}
+
+include ':app'

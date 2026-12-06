@@ -1,0 +1,93 @@
+plugins {
+    id 'com.android.application'
+    id 'dev.flutter.flutter-gradle-plugin'
+}
+
+android {
+    namespace = "com.deenoduniya.planner"
+    compileSdkVersion = flutter.compileSdkVersion
+    ndkVersion = '27.0.12077973'
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+        // Enable core library desugaring for Java 8+ APIs on older Android versions
+        coreLibraryDesugaringEnabled true
+    }
+
+    defaultConfig {
+        applicationId = "com.deenoduniya.planner"
+        minSdkVersion = flutter.minSdkVersion
+        targetSdkVersion = flutter.targetSdkVersion
+        versionCode = flutter.versionCode.toInteger()
+        versionName = flutter.versionName
+        multiDexEnabled = true
+        vectorDrawables.useSupportLibrary = true
+    }
+
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.getByName("debug")
+            minifyEnabled = false
+            shrinkResources = false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+flutter {
+    source = "../.."
+}
+
+// Add Flutter's maven repository for flutter embedding and libflutter.so
+repositories {
+    maven {
+        url = uri("https://storage.googleapis.com/download.flutter.io")
+    }
+}
+
+dependencies {
+    implementation 'androidx.multidex:multidex:2.0.1'
+    // Core library desugaring for Java 8+ APIs
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'
+    // Explicitly add flutter embedding to resolve FlutterActivity and FlutterEngine
+    def flutterBuildMode = 'debug'
+    def engineVersion = '1.0.0-243fd893673d44defeb76ee3f6d310a5f386b419'
+    api "io.flutter:flutter_embedding_${flutterBuildMode}:${engineVersion}"
+    // Add libflutter.so dependencies for all supported ABIs
+    // ABI names from Flutter: arm64-v8a -> arm64_v8a, armeabi-v7a -> armeabi_v7a, x86_64
+    api "io.flutter:arm64_v8a_${flutterBuildMode}:${engineVersion}"
+    api "io.flutter:armeabi_v7a_${flutterBuildMode}:${engineVersion}"
+    api "io.flutter:x86_64_${flutterBuildMode}:${engineVersion}"
+}
+
+// Add Flutter plugin dependencies after the flutter-gradle-plugin has included them
+// The flutter-gradle-plugin reads .flutter-plugins-dependencies and includes plugin projects
+// We need to add them as api dependencies to the app
+afterEvaluate {
+    def flutterPluginsFile = new File(rootProject.projectDir.parentFile, '.flutter-plugins-dependencies')
+    if (flutterPluginsFile.exists()) {
+        def pluginsData = new groovy.json.JsonSlurper().parseText(flutterPluginsFile.text)
+        def androidPlugins = pluginsData.plugins.android
+        if (androidPlugins) {
+            androidPlugins.each { plugin ->
+                if (plugin.native_build && plugin.dev_dependency == false) {
+                    def pluginName = plugin.name
+                    def pluginProject = rootProject.findProject(":$pluginName")
+                    if (pluginProject) {
+                        // Add as api dependency for all build types (debug, profile, release)
+                        android.buildTypes.all { buildType ->
+                            dependencies.add("${buildType.name}Api", pluginProject)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

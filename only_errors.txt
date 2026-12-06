@@ -1,0 +1,184 @@
+﻿  error - Target of URI doesn't exist: 'package:flutter_gen/gen_l10n/app_localizations.dart'. Try creating the file referenced by the URI, or try using a URI for a file that does exist - lib\main.dart:4:8 - uri_does_not_exist
+  error - The values in a const list literal must be constants. Try removing the keyword 'const' from the list literal - lib\main.dart:53:13 - non_constant_list_element
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\main.dart:53:13 - undefined_identifier
+  error - The name 'ThemeMode' is defined in the libraries 'package:deen_o_duniya_planner/utils/constants.dart' and 'package:flutter/src/material/app.dart (via package:flutter/material.dart)'. Try using 'as prefix' for one of the import directives, or hiding the name from all but one of the imports - lib\models\app_settings.dart:7:3 - ambiguous_import
+  error - The name 'ThemeMode' is defined in the libraries 'package:deen_o_duniya_planner/utils/constants.dart' and 'package:flutter/src/material/app.dart (via package:flutter/material.dart)'. Try using 'as prefix' for one of the import directives, or hiding the name from all but one of the imports - lib\models\app_settings.dart:7:26 - ambiguous_import
+  error - The name 'ThemeMode' is defined in the libraries 'package:deen_o_duniya_planner/utils/constants.dart' and 'package:flutter/src/material/app.dart (via package:flutter/material.dart)'. Try using 'as prefix' for one of the import directives, or hiding the name from all but one of the imports - lib\models\app_settings.dart:8:3 - ambiguous_import
+  error - The name 'ThemeMode' is defined in the libraries 'package:deen_o_duniya_planner/utils/constants.dart' and 'package:flutter/src/material/app.dart (via package:flutter/material.dart)'. Try using 'as prefix' for one of the import directives, or hiding the name from all but one of the imports - lib\models\app_settings.dart:77:18 - ambiguous_import
+  error - The name 'ThemeMode' is defined in the libraries 'package:deen_o_duniya_planner/utils/constants.dart' and 'package:flutter/src/material/app.dart (via package:flutter/material.dart)'. Try using 'as prefix' for one of the import directives, or hiding the name from all but one of the imports - lib\models\app_settings.dart:79:21 - ambiguous_import
+  error - The name 'ThemeMode' is defined in the libraries 'package:deen_o_duniya_planner/utils/constants.dart' and 'package:flutter/src/material/app.dart (via package:flutter/material.dart)'. Try using 'as prefix' for one of the import directives, or hiding the name from all but one of the imports - lib\models\app_settings.dart:111:29 - ambiguous_import
+  error - Undefined class 'TimeOfDay'. Try changing the name to the name of an existing class, or creating a class with the name 'TimeOfDay' - lib\models\routine.dart:13:9 - undefined_class
+  error - Undefined class 'TimeOfDay'. Try changing the name to the name of an existing class, or creating a class with the name 'TimeOfDay' - lib\models\routine.dart:59:5 - undefined_class
+  error - Undefined class 'TimeOfDay'. Try changing the name to the name of an existing class, or creating a class with the name 'TimeOfDay' - lib\models\routine.dart:155:10 - undefined_class
+  error - The method 'TimeOfDay' isn't defined for the type 'RoutineTask'. Try correcting the name to the name of an existing method, or defining a method named 'TimeOfDay' - lib\models\routine.dart:157:12 - undefined_method
+  error - The method 'cancelAll' isn't defined for the type 'AndroidAlarmManager'. Try correcting the name to the name of an existing method, or defining a method named 'cancelAll' - lib\services\alarm_service.dart:119:31 - undefined_method
+  error - Expected to find ';' - lib\services\notification_service.dart:5:8 - expected_token
+  error - Target of URI doesn't exist: 'package:timezone/data/latest.dart as tz_data;'. Try creating the file referenced by the URI, or try using a URI for a file that does exist - lib\services\notification_service.dart:5:8 - uri_does_not_exist
+  error - Unterminated string literal - lib\services\notification_service.dart:5:53 - unterminated_string_literal
+  error - Undefined name 'tz_data'. Try correcting the name to one that is defined, or defining the name - lib\services\notification_service.dart:21:5 - undefined_identifier
+  error - The argument type 'List<int>?' can't be assigned to the parameter type 'Int64List?'.  - lib\services\notification_service.dart:200:25 - argument_type_not_assignable
+  error - The named parameter 'uiLocalNotificationDateInterpretation' is required, but there's no corresponding argument. Try adding the required argument - lib\services\notification_service.dart:221:26 - missing_required_argument
+  error - The constructor being called isn't a const constructor. Try removing 'const' from the constructor invocation - lib\services\notification_service.dart:383:14 - const_with_non_const
+  error - Abstract classes can't be instantiated. Try creating an instance of a concrete subtype - lib\services\notification_service.dart:383:20 - instantiate_abstract_class
+  error - Too many positional arguments: 0 expected, but 1 found. Try removing the extra arguments - lib\services\notification_service.dart:383:45 - extra_positional_arguments
+  error - Abstract classes can't be instantiated. Try creating an instance of a concrete subtype - lib\services\notification_service.dart:386:14 - instantiate_abstract_class
+  error - Too many positional arguments: 0 expected, but 1 found. Try removing the extra arguments - lib\services\notification_service.dart:386:39 - extra_positional_arguments
+  error - The name 'Uuid' isn't a class. Try correcting the name to match an existing class - lib\services\storage_service.dart:583:26 - creation_with_non_type
+  error - Undefined class 'TimeOfDay'. Try changing the name to the name of an existing class, or creating a class with the name 'TimeOfDay' - lib\services\storage_service.dart:610:9 - undefined_class
+  error - Undefined class 'TimeOfDay'. Try changing the name to the name of an existing class, or creating a class with the name 'TimeOfDay' - lib\services\storage_service.dart:611:9 - undefined_class
+  error - The name 'Uuid' isn't a class. Try correcting the name to match an existing class - lib\services\storage_service.dart:624:26 - creation_with_non_type
+  error - Undefined class 'TimeOfDay'. Try changing the name to the name of an existing class, or creating a class with the name 'TimeOfDay' - lib\services\storage_service.dart:653:10 - undefined_class
+  error - The method 'TimeOfDay' isn't defined for the type 'FastingRecord'. Try correcting the name to the name of an existing method, or defining a method named 'TimeOfDay' - lib\services\storage_service.dart:655:12 - undefined_method
+  error - The name 'Uuid' isn't a class. Try correcting the name to match an existing class - lib\services\storage_service.dart:676:26 - creation_with_non_type
+  error - The name 'Uuid' isn't a class. Try correcting the name to match an existing class - lib\services\storage_service.dart:721:26 - creation_with_non_type
+  error - The name 'Uuid' isn't a class. Try correcting the name to match an existing class - lib\services\storage_service.dart:766:26 - creation_with_non_type
+  error - Undefined class 'TimeOfDay'. Try changing the name to the name of an existing class, or creating a class with the name 'TimeOfDay' - lib\services\storage_service.dart:800:9 - undefined_class
+  error - The name 'Uuid' isn't a class. Try correcting the name to match an existing class - lib\services\storage_service.dart:818:26 - creation_with_non_type
+  error - Undefined class 'TimeOfDay'. Try changing the name to the name of an existing class, or creating a class with the name 'TimeOfDay' - lib\services\storage_service.dart:854:10 - undefined_class
+  error - The method 'TimeOfDay' isn't defined for the type 'PersonalEvent'. Try correcting the name to the name of an existing method, or defining a method named 'TimeOfDay' - lib\services\storage_service.dart:856:12 - undefined_method
+  error - Target of URI doesn't exist: 'package:flutter_gen/gen_l10n/app_localizations.dart'. Try creating the file referenced by the URI, or try using a URI for a file that does exist - lib\ui\screens\home_screen.dart:2:8 - uri_does_not_exist
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\home_screen.dart:81:18 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\home_screen.dart:143:18 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\home_screen.dart:215:18 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\home_screen.dart:266:18 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\home_screen.dart:311:18 - undefined_identifier
+  error - Expected an identifier - lib\ui\screens\home_screen.dart:311:48 - missing_identifier
+  error - The getter 'colorScheme' isn't defined for the type 'BuildContext'. Try importing the library that defines 'colorScheme', correcting the name to the name of an existing getter, or defining a getter or field named 'colorScheme' - lib\ui\screens\home_screen.dart:410:24 - undefined_getter
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\home_screen.dart:422:18 - undefined_identifier
+  error - Expected an identifier - lib\ui\screens\home_screen.dart:422:48 - missing_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\home_screen.dart:454:18 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\home_screen.dart:481:18 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\home_screen.dart:507:18 - undefined_identifier
+  error - Target of URI doesn't exist: 'package:flutter_gen/gen_l10n/app_localizations.dart'. Try creating the file referenced by the URI, or try using a URI for a file that does exist - lib\ui\screens\routine_planner_screen.dart:2:8 - uri_does_not_exist
+  error - Expected to find ';' - lib\ui\screens\routine_planner_screen.dart:5:8 - expected_token
+  error - Expected to find ';' - lib\ui\screens\routine_planner_screen.dart:6:8 - expected_token
+  error - Expected to find ';' - lib\ui\screens\routine_planner_screen.dart:7:8 - expected_token
+  error - Expected to find ';' - lib\ui\screens\routine_planner_screen.dart:8:8 - expected_token
+  error - Expected to find ';' - lib\ui\screens\routine_planner_screen.dart:9:8 - expected_token
+  error - Expected to find ';' - lib\ui\screens\routine_planner_screen.dart:10:8 - expected_token
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\routine_planner_screen.dart:49:18 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\routine_planner_screen.dart:150:21 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\routine_planner_screen.dart:151:23 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\routine_planner_screen.dart:155:25 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\routine_planner_screen.dart:162:25 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\routine_planner_screen.dart:184:32 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\routine_planner_screen.dart:213:32 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\routine_planner_screen.dart:223:32 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\routine_planner_screen.dart:232:21 - undefined_identifier
+  error - The method 'getName' isn't defined for the type 'WeeklyTemplate'. Try correcting the name to the name of an existing method, or defining a method named 'getName' - lib\ui\screens\routine_planner_screen.dart:241:38 - undefined_method
+  error - Undefined name 'settings'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\routine_planner_screen.dart:241:46 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\routine_planner_screen.dart:290:18 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\routine_planner_screen.dart:350:18 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\routine_planner_screen.dart:394:18 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\routine_planner_screen.dart:526:24 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\routine_planner_screen.dart:536:24 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\routine_planner_screen.dart:578:67 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\routine_planner_screen.dart:578:105 - undefined_identifier
+  error - Target of URI doesn't exist: 'package:flutter_gen/gen_l10n/app_localizations.dart'. Try creating the file referenced by the URI, or try using a URI for a file that does exist - lib\ui\screens\settings_screen.dart:2:8 - uri_does_not_exist
+  error - Expected to find ';' - lib\ui\screens\settings_screen.dart:5:8 - expected_token
+  error - Expected to find ';' - lib\ui\screens\settings_screen.dart:6:8 - expected_token
+  error - Expected to find ';' - lib\ui\screens\settings_screen.dart:7:8 - expected_token
+  error - Expected to find ';' - lib\ui\screens\settings_screen.dart:8:8 - expected_token
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\settings_screen.dart:22:18 - undefined_identifier
+  error - The name 'ThemeMode' is defined in the libraries 'package:deen_o_duniya_planner/utils/constants.dart' and 'package:flutter/src/material/app.dart (via package:flutter/material.dart)'. Try using 'as prefix' for one of the import directives, or hiding the name from all but one of the imports - lib\ui\screens\settings_screen.dart:38:40 - ambiguous_import
+  error - The name 'ThemeMode' is defined in the libraries 'package:deen_o_duniya_planner/utils/constants.dart' and 'package:flutter/src/material/app.dart (via package:flutter/material.dart)'. Try using 'as prefix' for one of the import directives, or hiding the name from all but one of the imports - lib\ui\screens\settings_screen.dart:41:24 - ambiguous_import
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\settings_screen.dart:267:18 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\settings_screen.dart:334:18 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\settings_screen.dart:378:18 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\settings_screen.dart:425:18 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\settings_screen.dart:457:32 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\settings_screen.dart:463:18 - undefined_identifier
+  error - The argument type 'DateTime?' can't be assigned to the parameter type 'DateTime'.  - lib\ui\screens\settings_screen.dart:478:48 - argument_type_not_assignable
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\settings_screen.dart:536:18 - undefined_identifier
+  error - Undefined name 'StorageService'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\settings_screen.dart:537:21 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\settings_screen.dart:556:18 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\screens\settings_screen.dart:581:18 - undefined_identifier
+  error - The named parameter 'actionTextStyle' isn't defined. Try correcting the name to an existing named parameter's name, or defining a named parameter with the name 'actionTextStyle' - lib\ui\theme\app_theme.dart:287:9 - undefined_named_parameter
+  error - The named parameter 'leadingIconTheme' isn't defined. Try correcting the name to an existing named parameter's name, or defining a named parameter with the name 'leadingIconTheme' - lib\ui\theme\app_theme.dart:303:9 - undefined_named_parameter
+  error - The named parameter 'trailingIconTheme' isn't defined. Try correcting the name to an existing named parameter's name, or defining a named parameter with the name 'trailingIconTheme' - lib\ui\theme\app_theme.dart:307:9 - undefined_named_parameter
+  error - The argument type 'WidgetStateProperty<Color>' can't be assigned to the parameter type 'Color?'.  - lib\ui\theme\app_theme.dart:333:30 - argument_type_not_assignable
+  error - The argument type 'WidgetStateProperty<Color>' can't be assigned to the parameter type 'Color?'.  - lib\ui\theme\app_theme.dart:337:26 - argument_type_not_assignable
+  error - The argument type 'WidgetStateProperty<Color>' can't be assigned to the parameter type 'Color?'.  - lib\ui\theme\app_theme.dart:341:29 - argument_type_not_assignable
+  error - The argument type 'WidgetStateProperty<Color>' can't be assigned to the parameter type 'Color?'.  - lib\ui\theme\app_theme.dart:345:25 - argument_type_not_assignable
+  error - There's no constant named 'today' in 'WidgetState'. Try correcting the name to the name of an existing constant, or defining a constant named 'today' - lib\ui\theme\app_theme.dart:360:43 - undefined_enum_constant
+  error - There's no constant named 'today' in 'WidgetState'. Try correcting the name to the name of an existing constant, or defining a constant named 'today' - lib\ui\theme\app_theme.dart:365:43 - undefined_enum_constant
+  error - The argument type 'Color' can't be assigned to the parameter type 'WidgetStateProperty<Color?>?'.  - lib\ui\theme\app_theme.dart:368:31 - argument_type_not_assignable
+  error - The argument type 'Color' can't be assigned to the parameter type 'WidgetStateProperty<Color?>?'.  - lib\ui\theme\app_theme.dart:369:31 - argument_type_not_assignable
+  error - Target of URI doesn't exist: 'package:flutter_gen/gen_l10n/app_localizations.dart'. Try creating the file referenced by the URI, or try using a URI for a file that does exist - lib\ui\widgets\daily_ayah_hadith.dart:2:8 - uri_does_not_exist
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\daily_ayah_hadith.dart:11:18 - undefined_identifier
+  error - The method 'watch' isn't defined for the type 'BuildContext'. Try correcting the name to the name of an existing method, or defining a method named 'watch' - lib\ui\widgets\daily_ayah_hadith.dart:13:30 - undefined_method
+  error - The element type 'bool' can't be assigned to the map value type 'String' - lib\ui\widgets\daily_ayah_hadith.dart:165:19 - map_value_type_not_assignable
+  error - The element type 'bool' can't be assigned to the map value type 'String' - lib\ui\widgets\daily_ayah_hadith.dart:174:19 - map_value_type_not_assignable
+  error - The element type 'bool' can't be assigned to the map value type 'String' - lib\ui\widgets\daily_ayah_hadith.dart:183:17 - map_value_type_not_assignable
+  error - Target of URI doesn't exist: 'package:flutter_gen/gen_l10n/app_localizations.dart'. Try creating the file referenced by the URI, or try using a URI for a file that does exist - lib\ui\widgets\islamic_date_card.dart:2:8 - uri_does_not_exist
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\islamic_date_card.dart:13:18 - undefined_identifier
+  error - Expected to find ';' - lib\ui\widgets\islamic_date_card.dart:144:9 - expected_token
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\islamic_date_card.dart:168:18 - undefined_identifier
+  error - The method 'setState' isn't defined for the type 'IslamicDateCard'. Try correcting the name to the name of an existing method, or defining a method named 'setState' - lib\ui\widgets\islamic_date_card.dart:184:36 - undefined_method
+  error - The method 'setState' isn't defined for the type 'IslamicDateCard'. Try correcting the name to the name of an existing method, or defining a method named 'setState' - lib\ui\widgets\islamic_date_card.dart:192:36 - undefined_method
+  error - Target of URI doesn't exist: 'package:flutter_gen/gen_l10n/app_localizations.dart'. Try creating the file referenced by the URI, or try using a URI for a file that does exist - lib\ui\widgets\prayer_times_card.dart:2:8 - uri_does_not_exist
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\prayer_times_card.dart:18:18 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\prayer_times_card.dart:220:23 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\prayer_times_card.dart:236:23 - undefined_identifier
+  error - Undefined class 'Timer'. Try changing the name to the name of an existing class, or creating a class with the name 'Timer' - lib\ui\widgets\prayer_times_card.dart:281:8 - undefined_class
+  error - Undefined name 'Timer'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\prayer_times_card.dart:288:14 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\prayer_times_card.dart:327:16 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\prayer_times_card.dart:347:18 - undefined_identifier
+  error - Target of URI doesn't exist: 'package:flutter_gen/gen_l10n/app_localizations.dart'. Try creating the file referenced by the URI, or try using a URI for a file that does exist - lib\ui\widgets\quick_actions.dart:2:8 - uri_does_not_exist
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\quick_actions.dart:10:18 - undefined_identifier
+  error - The named parameter 'icon' is required, but there's no corresponding argument. Try adding the required argument - lib\ui\widgets\quick_actions.dart:89:15 - missing_required_argument
+  error - Too many positional arguments: 0 expected, but 1 found. Try removing the extra positional arguments, or specifying the name for named arguments - lib\ui\widgets\quick_actions.dart:90:17 - extra_positional_arguments_could_be_named
+  error - Target of URI doesn't exist: 'package:flutter_gen/gen_l10n/app_localizations.dart'. Try creating the file referenced by the URI, or try using a URI for a file that does exist - lib\ui\widgets\task_editor_dialog.dart:2:8 - uri_does_not_exist
+  error - Expected to find ';' - lib\ui\widgets\task_editor_dialog.dart:3:8 - expected_token
+  error - Expected to find ';' - lib\ui\widgets\task_editor_dialog.dart:4:8 - expected_token
+  error - Expected to find ';' - lib\ui\widgets\task_editor_dialog.dart:5:8 - expected_token
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\task_editor_dialog.dart:73:18 - undefined_identifier
+  error - The method 'watch' isn't defined for the type 'BuildContext'. Try correcting the name to the name of an existing method, or defining a method named 'watch' - lib\ui\widgets\task_editor_dialog.dart:75:30 - undefined_method
+  error - Undefined class 'AppLocalizations'. Try changing the name to the name of an existing class, or creating a class with the name 'AppLocalizations' - lib\ui\widgets\task_editor_dialog.dart:121:28 - undefined_class
+  error - Undefined class 'AppLocalizations'. Try changing the name to the name of an existing class, or creating a class with the name 'AppLocalizations' - lib\ui\widgets\task_editor_dialog.dart:157:34 - undefined_class
+  error - Undefined class 'AppLocalizations'. Try changing the name to the name of an existing class, or creating a class with the name 'AppLocalizations' - lib\ui\widgets\task_editor_dialog.dart:195:33 - undefined_class
+  error - Undefined class 'AppLocalizations'. Try changing the name to the name of an existing class, or creating a class with the name 'AppLocalizations' - lib\ui\widgets\task_editor_dialog.dart:225:27 - undefined_class
+  error - Undefined class 'AppLocalizations'. Try changing the name to the name of an existing class, or creating a class with the name 'AppLocalizations' - lib\ui\widgets\task_editor_dialog.dart:283:37 - undefined_class
+  error - The method 'copyWith' isn't defined for the type 'NotificationSettings'. Try correcting the name to the name of an existing method, or defining a method named 'copyWith' - lib\ui\widgets\task_editor_dialog.dart:297:78 - undefined_method
+  error - The method 'copyWith' isn't defined for the type 'NotificationSettings'. Try correcting the name to the name of an existing method, or defining a method named 'copyWith' - lib\ui\widgets\task_editor_dialog.dart:305:78 - undefined_method
+  error - The method 'copyWith' isn't defined for the type 'NotificationSettings'. Try correcting the name to the name of an existing method, or defining a method named 'copyWith' - lib\ui\widgets\task_editor_dialog.dart:328:60 - undefined_method
+  error - The method 'copyWith' isn't defined for the type 'NotificationSettings'. Try correcting the name to the name of an existing method, or defining a method named 'copyWith' - lib\ui\widgets\task_editor_dialog.dart:337:78 - undefined_method
+  error - The method 'copyWith' isn't defined for the type 'NotificationSettings'. Try correcting the name to the name of an existing method, or defining a method named 'copyWith' - lib\ui\widgets\task_editor_dialog.dart:350:62 - undefined_method
+  error - The method 'copyWith' isn't defined for the type 'NotificationSettings'. Try correcting the name to the name of an existing method, or defining a method named 'copyWith' - lib\ui\widgets\task_editor_dialog.dart:361:78 - undefined_method
+  error - The method 'copyWith' isn't defined for the type 'NotificationSettings'. Try correcting the name to the name of an existing method, or defining a method named 'copyWith' - lib\ui\widgets\task_editor_dialog.dart:374:62 - undefined_method
+  error - Undefined class 'AppLocalizations'. Try changing the name to the name of an existing class, or creating a class with the name 'AppLocalizations' - lib\ui\widgets\task_editor_dialog.dart:386:33 - undefined_class
+  error - The method 'copyWith' isn't defined for the type 'NotificationSettings'. Try correcting the name to the name of an existing method, or defining a method named 'copyWith' - lib\ui\widgets\task_editor_dialog.dart:402:60 - undefined_method
+  error - The method 'copyWith' isn't defined for the type 'NotificationSettings'. Try correcting the name to the name of an existing method, or defining a method named 'copyWith' - lib\ui\widgets\task_editor_dialog.dart:404:60 - undefined_method
+  error - The method 'copyWith' isn't defined for the type 'NotificationSettings'. Try correcting the name to the name of an existing method, or defining a method named 'copyWith' - lib\ui\widgets\task_editor_dialog.dart:417:62 - undefined_method
+  error - The method 'copyWith' isn't defined for the type 'DismissChallenge'. Try correcting the name to the name of an existing method, or defining a method named 'copyWith' - lib\ui\widgets\task_editor_dialog.dart:418:69 - undefined_method
+  error - The method 'copyWith' isn't defined for the type 'NotificationSettings'. Try correcting the name to the name of an existing method, or defining a method named 'copyWith' - lib\ui\widgets\task_editor_dialog.dart:429:62 - undefined_method
+  error - The method 'copyWith' isn't defined for the type 'DismissChallenge'. Try correcting the name to the name of an existing method, or defining a method named 'copyWith' - lib\ui\widgets\task_editor_dialog.dart:430:69 - undefined_method
+  error - The method 'copyWith' isn't defined for the type 'NotificationSettings'. Try correcting the name to the name of an existing method, or defining a method named 'copyWith' - lib\ui\widgets\task_editor_dialog.dart:448:62 - undefined_method
+  error - The method 'copyWith' isn't defined for the type 'DismissChallenge'. Try correcting the name to the name of an existing method, or defining a method named 'copyWith' - lib\ui\widgets\task_editor_dialog.dart:449:69 - undefined_method
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\task_editor_dialog.dart:470:18 - undefined_identifier
+  error - The method 'read' isn't defined for the type 'BuildContext'. Try correcting the name to the name of an existing method, or defining a method named 'read' - lib\ui\widgets\task_editor_dialog.dart:471:30 - undefined_method
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\task_editor_dialog.dart:501:30 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\task_editor_dialog.dart:530:32 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\task_editor_dialog.dart:537:32 - undefined_identifier
+  error - Target of URI doesn't exist: 'package:flutter_gen/gen_l10n/app_localizations.dart'. Try creating the file referenced by the URI, or try using a URI for a file that does exist - lib\ui\widgets\today_routine_card.dart:2:8 - uri_does_not_exist
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\today_routine_card.dart:23:18 - undefined_identifier
+  error - The method 'compareTo' can't be unconditionally invoked because the receiver can be 'null'. Try making the call conditional (using '?.') or adding a null check to the target ('!') - lib\ui\widgets\today_routine_card.dart:69:40 - unchecked_use_of_nullable_value
+  error - The argument type 'DateTime?' can't be assigned to the parameter type 'DateTime'.  - lib\ui\widgets\today_routine_card.dart:69:50 - argument_type_not_assignable
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\today_routine_card.dart:142:18 - undefined_identifier
+  error - Undefined name 'StorageService'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\today_routine_card.dart:166:21 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\today_routine_card.dart:188:34 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\today_routine_card.dart:194:34 - undefined_identifier
+  error - Undefined name 'StorageService'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\today_routine_card.dart:201:21 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\today_routine_card.dart:206:32 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\today_routine_card.dart:216:32 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\today_routine_card.dart:225:23 - undefined_identifier
+  error - Undefined name 'StorageService'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\today_routine_card.dart:253:21 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\today_routine_card.dart:273:32 - undefined_identifier
+  error - Undefined name 'StorageService'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\today_routine_card.dart:284:21 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\today_routine_card.dart:393:18 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\today_routine_card.dart:505:18 - undefined_identifier
+  error - Undefined name 'context'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\today_routine_card.dart:552:25 - undefined_identifier
+  error - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name - lib\ui\widgets\today_routine_card.dart:610:18 - undefined_identifier
+  error - Target of URI doesn't exist: 'package:material_ui/material_ui.dart'. Try creating the file referenced by the URI, or try using a URI for a file that does exist - test\widget_test.dart:9:8 - uri_does_not_exist
+  error - The name 'MyApp' isn't a class. Try correcting the name to match an existing class - test\widget_test.dart:16:35 - creation_with_non_type
+  error - Undefined name 'Icons'. Try correcting the name to one that is defined, or defining the name - test\widget_test.dart:23:34 - undefined_identifier

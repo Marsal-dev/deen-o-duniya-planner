@@ -1,0 +1,27 @@
+buildscript {
+    ext.kotlin_version = '2.4.20'
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    dependencies {
+        classpath 'com.android.tools.build:gradle:9.3.1'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+// Force plugin projects to be evaluated AFTER the app project
+// This ensures the flutter-gradle-plugin is applied to the app project first
+subprojects {
+    if (project.name != 'app' && project.name != 'gradle') {
+        project.evaluationDependsOn(':app')
+    }
+}
