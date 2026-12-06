@@ -299,6 +299,9 @@ class AppRoutes {
   static const String routinePlanner = '/routine-planner';
   static const String prayerTimes = '/prayer-times';
   static const String ibadat = '/ibadat';
+  static const String quran = '/quran';
+  static const String azkar = '/azkar';
+  static const String tasbih = '/tasbih';
   static const String calendar = '/calendar';
   static const String worldly = '/worldly';
   static const String reports = '/reports';

@@ -1402,6 +1402,117 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get monthlyReport => 'ماہانہ رپورٹ';
+
+  @override
+  String get playAudio => 'آڈیو چلائیں';
+
+  @override
+  String get bookmark => 'بک مارک';
+
+  @override
+  String get statistics => 'اعداد و شمار';
+
+  @override
+  String get resetAll => 'سب ری سیٹ کریں';
+
+  @override
+  String get exportData => 'ڈیٹا ایکسپورٹ کریں';
+
+  @override
+  String get resetAllCounters => 'سب شمارے ری سیٹ کریں';
+
+  @override
+  String get resetAllConfirmation => 'کیا آپ یقینی طور پر سب شمارے ری سیٹ کرنا چاہتے ہیں؟';
+
+  @override
+  String get dataExported => 'ڈیٹا کامیابی سے ایکسپورٹ ہو گیا';
+
+  @override
+  String get deleteCounterConfirmation => 'اس شمارے کو حذف کریں؟';
+
+  @override
+  String get addNewCounter => 'نیا شمارہ شامل کریں';
+
+  @override
+  String get noCountersYet => 'ابھی کوئی شمارہ نہیں';
+
+  @override
+  String get addFirstCounter => 'پہلا شمارہ شامل کریں';
+
+  @override
+  String get decrement => 'کم کریں';
+
+  @override
+  String get targetReached => 'ہدف پورا ہوا!';
+
+  @override
+  String get nextAyah => 'اگلی آیت';
+
+  @override
+  String get arabicText => 'عربی متن';
+
+  @override
+  String get urduTranslation => 'اردو ترجمہ';
+
+  @override
+  String get transliteration => 'رومی لکھائی';
+
+  @override
+  String get vibration => 'ارتعاش';
+
+  @override
+  String get heavy => 'بھاری';
+
+  @override
+  String get deleteCounter => 'شمارہ حذف کریں';
+
+  @override
+  String get juz => 'پارہ';
+
+  @override
+  String get translation => 'ترجمہ';
+
+  @override
+  String get increaseFont => 'фонٹ بڑھائیں';
+
+  @override
+  String get decreaseFont => 'فونٹ چھوٹا کریں';
+
+  @override
+  String get nightMode => 'رات کا موڈ';
+
+  @override
+  String get previousAyah => 'پچھلی آیت';
+
+  @override
+  String get searchQuran => 'قرآن تلاش کریں';
+
+  @override
+  String get ayahs => 'آیات';
+
+  @override
+  String get page => 'صفحہ';
+
+  @override
+  String get ayah => 'آیت';
+
+  @override
+  String get noResultsFound => 'کوئی نتیجہ نہیں ملا';
+
+  @override
+  String get tasbihDesc => 'ہدف کے ساتھ متعدد ذکر شمارے';
+
+  @override
+  String get duasDesc => 'اردو اور رومی اردو میں درجہ بندی کی دعایں';
+
+  @override
+  String get calendarDesc => 'اسلامی تقاریب کے ساتھ ہجری کیلنڈر';
+
+  @override
+  String get quranDesc => 'ترجمہ اور رومی لکھائی کے ساتھ قرآن پڑھیں';
+
+  @override
+  String get azkarDesc => 'آڈیو کے ساتھ صبح، شام اور سونے کے اذکار';
 }
 
 /// The translations for Urdu, as used in India (`ur_IN`).
@@ -2793,4 +2904,115 @@ class AppLocalizationsUrIn extends AppLocalizationsUr {
 
   @override
   String get monthlyReport => 'Monthly Report';
+
+  @override
+  String get playAudio => 'Play Audio';
+
+  @override
+  String get bookmark => 'Bookmark';
+
+  @override
+  String get statistics => 'Statistics';
+
+  @override
+  String get resetAll => 'Reset All';
+
+  @override
+  String get exportData => 'Export Data';
+
+  @override
+  String get resetAllCounters => 'Reset All Counters';
+
+  @override
+  String get resetAllConfirmation => 'Are you sure you want to reset all counters?';
+
+  @override
+  String get dataExported => 'Data exported successfully';
+
+  @override
+  String get deleteCounterConfirmation => 'Delete this counter?';
+
+  @override
+  String get addNewCounter => 'Add New Counter';
+
+  @override
+  String get noCountersYet => 'No counters yet';
+
+  @override
+  String get addFirstCounter => 'Add First Counter';
+
+  @override
+  String get decrement => 'Decrement';
+
+  @override
+  String get targetReached => 'Target Reached!';
+
+  @override
+  String get nextAyah => 'Next Ayah';
+
+  @override
+  String get arabicText => 'Arabic Text';
+
+  @override
+  String get urduTranslation => 'Urdu Translation';
+
+  @override
+  String get transliteration => 'Transliteration';
+
+  @override
+  String get vibration => 'Vibration';
+
+  @override
+  String get heavy => 'Heavy';
+
+  @override
+  String get deleteCounter => 'Delete Counter';
+
+  @override
+  String get juz => 'Juz';
+
+  @override
+  String get translation => 'Translation';
+
+  @override
+  String get increaseFont => 'Increase Font';
+
+  @override
+  String get decreaseFont => 'Decrease Font';
+
+  @override
+  String get nightMode => 'Night Mode';
+
+  @override
+  String get previousAyah => 'Previous Ayah';
+
+  @override
+  String get searchQuran => 'Search Quran';
+
+  @override
+  String get ayahs => 'Ayahs';
+
+  @override
+  String get page => 'Page';
+
+  @override
+  String get ayah => 'Ayah';
+
+  @override
+  String get noResultsFound => 'No results found';
+
+  @override
+  String get tasbihDesc => 'Multiple dhikr counters with targets';
+
+  @override
+  String get duasDesc => 'Categorized duas with Urdu & Roman Urdu';
+
+  @override
+  String get calendarDesc => 'Hijri calendar with Islamic events';
+
+  @override
+  String get quranDesc => 'Read Quran with translation & transliteration';
+
+  @override
+  String get azkarDesc => 'Morning, evening & sleep azkar with audio';
 }

@@ -2882,6 +2882,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Monthly Report'**
   String get monthlyReport;
+
+  /// No description provided for @playAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Play Audio'**
+  String get playAudio;
+
+  /// No description provided for @bookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark'**
+  String get bookmark;
+
+  /// No description provided for @statistics.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get statistics;
+
+  /// No description provided for @resetAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset All'**
+  String get resetAll;
+
+  /// No description provided for @exportData.
+  ///
+  /// In en, this message translates to:
+  /// **'Export Data'**
+  String get exportData;
+
+  /// No description provided for @resetAllCounters.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset All Counters'**
+  String get resetAllCounters;
+
+  /// No description provided for @resetAllConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to reset all counters?'**
+  String get resetAllConfirmation;
+
+  /// No description provided for @dataExported.
+  ///
+  /// In en, this message translates to:
+  /// **'Data exported successfully'**
+  String get dataExported;
+
+  /// No description provided for @deleteCounterConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this counter?'**
+  String get deleteCounterConfirmation;
+
+  /// No description provided for @addNewCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Add New Counter'**
+  String get addNewCounter;
+
+  /// No description provided for @noCountersYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No counters yet'**
+  String get noCountersYet;
+
+  /// No description provided for @addFirstCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Add First Counter'**
+  String get addFirstCounter;
+
+  /// No description provided for @decrement.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrement'**
+  String get decrement;
+
+  /// No description provided for @targetReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Target Reached!'**
+  String get targetReached;
+
+  /// No description provided for @nextAyah.
+  ///
+  /// In en, this message translates to:
+  /// **'Next Ayah'**
+  String get nextAyah;
+
+  /// No description provided for @arabicText.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic Text'**
+  String get arabicText;
+
+  /// No description provided for @urduTranslation.
+  ///
+  /// In en, this message translates to:
+  /// **'Urdu Translation'**
+  String get urduTranslation;
+
+  /// No description provided for @transliteration.
+  ///
+  /// In en, this message translates to:
+  /// **'Transliteration'**
+  String get transliteration;
+
+  /// No description provided for @vibration.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibration'**
+  String get vibration;
+
+  /// No description provided for @heavy.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy'**
+  String get heavy;
+
+  /// No description provided for @deleteCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Counter'**
+  String get deleteCounter;
+
+  /// No description provided for @juz.
+  ///
+  /// In en, this message translates to:
+  /// **'Juz'**
+  String get juz;
+
+  /// No description provided for @translation.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation'**
+  String get translation;
+
+  /// No description provided for @increaseFont.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase Font'**
+  String get increaseFont;
+
+  /// No description provided for @decreaseFont.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease Font'**
+  String get decreaseFont;
+
+  /// No description provided for @nightMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Night Mode'**
+  String get nightMode;
+
+  /// No description provided for @previousAyah.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous Ayah'**
+  String get previousAyah;
+
+  /// No description provided for @searchQuran.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Quran'**
+  String get searchQuran;
+
+  /// No description provided for @ayahs.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayahs'**
+  String get ayahs;
+
+  /// No description provided for @page.
+  ///
+  /// In en, this message translates to:
+  /// **'Page'**
+  String get page;
+
+  /// No description provided for @ayah.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah'**
+  String get ayah;
+
+  /// No description provided for @noResultsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No results found'**
+  String get noResultsFound;
+
+  /// No description provided for @tasbihDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Multiple dhikr counters with targets'**
+  String get tasbihDesc;
+
+  /// No description provided for @duasDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Categorized duas with Urdu & Roman Urdu'**
+  String get duasDesc;
+
+  /// No description provided for @calendarDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri calendar with Islamic events'**
+  String get calendarDesc;
+
+  /// No description provided for @quranDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Read Quran with translation & transliteration'**
+  String get quranDesc;
+
+  /// No description provided for @azkarDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning, evening & sleep azkar with audio'**
+  String get azkarDesc;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

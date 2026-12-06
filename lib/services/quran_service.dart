@@ -135,6 +135,9 @@ class QuranService {
     return '$_quranAudioBaseUrl${surahNumber.toString().padLeft(3, '0')}${ayahNumber.toString().padLeft(3, '0')}.mp3';
   }
 
+  /// Get surah name in Arabic (public)
+  static String getSurahName(int number) => _getSurahName(number);
+
   /// Get surah names (static data)
   static String _getSurahName(int number) {
     const names = [

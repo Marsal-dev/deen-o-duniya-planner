@@ -1402,4 +1402,115 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get monthlyReport => 'Monthly Report';
+
+  @override
+  String get playAudio => 'Play Audio';
+
+  @override
+  String get bookmark => 'Bookmark';
+
+  @override
+  String get statistics => 'Statistics';
+
+  @override
+  String get resetAll => 'Reset All';
+
+  @override
+  String get exportData => 'Export Data';
+
+  @override
+  String get resetAllCounters => 'Reset All Counters';
+
+  @override
+  String get resetAllConfirmation => 'Are you sure you want to reset all counters?';
+
+  @override
+  String get dataExported => 'Data exported successfully';
+
+  @override
+  String get deleteCounterConfirmation => 'Delete this counter?';
+
+  @override
+  String get addNewCounter => 'Add New Counter';
+
+  @override
+  String get noCountersYet => 'No counters yet';
+
+  @override
+  String get addFirstCounter => 'Add First Counter';
+
+  @override
+  String get decrement => 'Decrement';
+
+  @override
+  String get targetReached => 'Target Reached!';
+
+  @override
+  String get nextAyah => 'Next Ayah';
+
+  @override
+  String get arabicText => 'Arabic Text';
+
+  @override
+  String get urduTranslation => 'Urdu Translation';
+
+  @override
+  String get transliteration => 'Transliteration';
+
+  @override
+  String get vibration => 'Vibration';
+
+  @override
+  String get heavy => 'Heavy';
+
+  @override
+  String get deleteCounter => 'Delete Counter';
+
+  @override
+  String get juz => 'Juz';
+
+  @override
+  String get translation => 'Translation';
+
+  @override
+  String get increaseFont => 'Increase Font';
+
+  @override
+  String get decreaseFont => 'Decrease Font';
+
+  @override
+  String get nightMode => 'Night Mode';
+
+  @override
+  String get previousAyah => 'Previous Ayah';
+
+  @override
+  String get searchQuran => 'Search Quran';
+
+  @override
+  String get ayahs => 'Ayahs';
+
+  @override
+  String get page => 'Page';
+
+  @override
+  String get ayah => 'Ayah';
+
+  @override
+  String get noResultsFound => 'No results found';
+
+  @override
+  String get tasbihDesc => 'Multiple dhikr counters with targets';
+
+  @override
+  String get duasDesc => 'Categorized duas with Urdu & Roman Urdu';
+
+  @override
+  String get calendarDesc => 'Hijri calendar with Islamic events';
+
+  @override
+  String get quranDesc => 'Read Quran with translation & transliteration';
+
+  @override
+  String get azkarDesc => 'Morning, evening & sleep azkar with audio';
 }

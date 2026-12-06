@@ -1434,9 +1434,7 @@ class _SunnahPrayersCard extends StatelessWidget {
             ),
             const Spacer(),
             TextButton.icon(
-              onPressed: () {
-                // Show all sunnah prayers
-              },
+              onPressed: () => Navigator.pushNamed(context, AppRoutes.calendar), // Sunnah prayers in calendar
               icon: Icon(Icons.expand_more, size: 18, color: theme.primaryColor),
               label: Text(l10n.viewAll, style: TextStyle(color: theme.primaryColor)),
             ),
@@ -1511,39 +1509,217 @@ class _IbadatTab extends StatelessWidget {
     final settings = context.watch<AppSettings>();
 
     return IslamicBackground(
-      child: DefaultTabController(
-        length: 4,
-        child: Scaffold(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: AppBar(
           backgroundColor: Colors.transparent,
-          appBar: AppBar(
-            backgroundColor: Colors.transparent,
-            elevation: 0,
-            title: Text(l10n.ibadat),
-            bottom: TabBar(
-              isScrollable: true,
-              indicatorColor: settings.languageCode == 'ur'
-                  ? Theme.of(context).colorScheme.secondary
-                  : Theme.of(context).primaryColor,
-              labelColor: settings.languageCode == 'ur'
-                  ? Theme.of(context).colorScheme.secondary
-                  : Theme.of(context).primaryColor,
-              unselectedLabelColor: Theme.of(context).hintColor,
-              tabs: [
-                Tab(text: l10n.quran),
-                Tab(text: l10n.azkar),
-                Tab(text: l10n.tasbih),
-                Tab(text: l10n.duas),
-              ],
+          elevation: 0,
+          title: Text(l10n.ibadat),
+        ),
+        body: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            // Quran Card
+            IslamicCard3D(
+              margin: const EdgeInsets.only(bottom: 16),
+              padding: const EdgeInsets.all(20),
+              onTap: () => Navigator.pushNamed(context, AppRoutes.quran),
+              child: Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Icon(Icons.menu_book, color: Theme.of(context).primaryColor, size: 32),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.quran,
+                          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          l10n.quranDesc,
+                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: Theme.of(context).hintColor,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(Icons.chevron_right, color: Theme.of(context).hintColor),
+                ],
+              ),
             ),
-          ),
-          body: TabBarView(
-            children: [
-              _QuranTab(settings: settings),
-              _AzkarTab(settings: settings),
-              _TasbihTab(settings: settings),
-              _DuasTab(settings: settings),
-            ],
-          ),
+            // Azkar Card
+            IslamicCard3D(
+              margin: const EdgeInsets.only(bottom: 16),
+              padding: const EdgeInsets.all(20),
+              onTap: () => Navigator.pushNamed(context, AppRoutes.azkar),
+              child: Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.secondary.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Icon(Icons.music_note, color: Theme.of(context).colorScheme.secondary, size: 32),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.azkar,
+                          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          l10n.azkarDesc,
+                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: Theme.of(context).hintColor,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(Icons.chevron_right, color: Theme.of(context).hintColor),
+                ],
+              ),
+            ),
+            // Tasbih Card
+            IslamicCard3D(
+              margin: const EdgeInsets.only(bottom: 16),
+              padding: const EdgeInsets.all(20),
+              onTap: () => Navigator.pushNamed(context, AppRoutes.tasbih),
+              child: Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: Colors.green.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: const Icon(Icons.mosque, color: Colors.green, size: 32),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.tasbih,
+                          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          l10n.tasbihDesc,
+                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: Theme.of(context).hintColor,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(Icons.chevron_right, color: Theme.of(context).hintColor),
+                ],
+              ),
+            ),
+            // Duas Card
+            IslamicCard3D(
+              margin: const EdgeInsets.only(bottom: 16),
+              padding: const EdgeInsets.all(20),
+              onTap: () => Navigator.pushNamed(context, AppRoutes.azkar), // Duas are in AzkarScreen
+              child: Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: Colors.purple.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: const Icon(Icons.favorite, color: Colors.purple, size: 32),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.duas,
+                          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          l10n.duasDesc,
+                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: Theme.of(context).hintColor,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(Icons.chevron_right, color: Theme.of(context).hintColor),
+                ],
+              ),
+            ),
+            // Islamic Calendar Card
+            IslamicCard3D(
+              margin: const EdgeInsets.only(bottom: 16),
+              padding: const EdgeInsets.all(20),
+              onTap: () => Navigator.pushNamed(context, AppRoutes.calendar),
+              child: Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: Colors.orange.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: const Icon(Icons.calendar_month, color: Colors.orange, size: 32),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.islamicCalendar,
+                          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          l10n.calendarDesc,
+                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: Theme.of(context).hintColor,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(Icons.chevron_right, color: Theme.of(context).hintColor),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -1776,9 +1952,7 @@ class _QuranTabState extends State<_QuranTab> {
                         ),
                         const Spacer(),
                         TextButton(
-                          onPressed: () {
-                            // Show all surahs
-                          },
+                          onPressed: () => Navigator.pushNamed(context, AppRoutes.quran),
                           child: Text(l10n.viewAll),
                         ),
                       ],
@@ -3174,15 +3348,15 @@ class _MoreTab extends StatelessWidget {
           _MoreSection(
             title: l10n.ibadat,
             items: [
-              _MoreItem(Icons.menu_book, l10n.quran, 'Read Quran with translation & transliteration',
-                () => Navigator.pushNamed(context, AppRoutes.ibadat)),
-              _MoreItem(Icons.music_note, l10n.azkar, 'Morning, evening & sleep azkar with audio',
-                () => Navigator.pushNamed(context, AppRoutes.ibadat)),
-              _MoreItem(Icons.mosque, l10n.tasbih, 'Multiple dhikr counters with targets',
-                () => Navigator.pushNamed(context, AppRoutes.ibadat)),
-              _MoreItem(Icons.favorite, l10n.duas, 'Categorized duas with Urdu & Roman Urdu',
-                () => Navigator.pushNamed(context, AppRoutes.ibadat)),
-              _MoreItem(Icons.calendar_month, l10n.islamicCalendar, 'Hijri calendar with Islamic events',
+              _MoreItem(Icons.menu_book, l10n.quran, l10n.quranDesc,
+                () => Navigator.pushNamed(context, AppRoutes.quran)),
+              _MoreItem(Icons.music_note, l10n.azkar, l10n.azkarDesc,
+                () => Navigator.pushNamed(context, AppRoutes.azkar)),
+              _MoreItem(Icons.mosque, l10n.tasbih, l10n.tasbihDesc,
+                () => Navigator.pushNamed(context, AppRoutes.tasbih)),
+              _MoreItem(Icons.favorite, l10n.duas, l10n.duasDesc,
+                () => Navigator.pushNamed(context, AppRoutes.azkar)), // Duas in AzkarScreen
+              _MoreItem(Icons.calendar_month, l10n.islamicCalendar, l10n.calendarDesc,
                 () => Navigator.pushNamed(context, AppRoutes.calendar)),
             ],
           ),
@@ -3283,7 +3457,6 @@ class _MoreItem extends StatelessWidget {
       subtitle: Text(subtitle, style: Theme.of(context).textTheme.bodySmall),
       trailing: const Icon(Icons.chevron_right),
       onTap: onTap,
-      enabled: false, // Disabled for Phase 1
     );
   }
 }

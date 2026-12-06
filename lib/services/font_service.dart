@@ -145,6 +145,7 @@ class FontService {
     Color? color,
     double? height,
     TextDecoration? decoration,
+    FontStyle? fontStyle,
   }) {
     final scale = settings.fontScale;
     final baseSize = fontSize ?? 16.0;
@@ -153,6 +154,7 @@ class FontService {
       fontFamily: getDefaultFontFamily(),
       fontSize: baseSize * scale,
       fontWeight: fontWeight ?? FontWeight.normal,
+      fontStyle: fontStyle,
       color: color,
       height: height ?? 1.4,
       decoration: decoration,

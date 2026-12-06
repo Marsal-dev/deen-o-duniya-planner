@@ -13,6 +13,10 @@ import 'ui/screens/settings_screen.dart';
 import 'ui/screens/routine_planner_screen.dart';
 import 'ui/screens/worldly_screen.dart';
 import 'ui/screens/reports_screen.dart';
+import 'ui/screens/quran_screen.dart';
+import 'ui/screens/azkar_screen.dart';
+import 'ui/screens/tasbih_screen.dart';
+import 'ui/screens/calendar_screen.dart';
 import 'services/storage_service.dart';
 import 'services/notification_service.dart';
 import 'services/alarm_service.dart';
@@ -246,9 +250,12 @@ class DeenODuniyaApp extends StatelessWidget {
           routes: {
             AppRoutes.settings: (context) => const SettingsScreen(),
             AppRoutes.routinePlanner: (context) => const RoutinePlannerScreen(),
-            AppRoutes.prayerTimes: (context) => const HomeScreen(), // Will navigate to prayer tab
-            AppRoutes.ibadat: (context) => const HomeScreen(), // Will navigate to ibadat tab
-            AppRoutes.calendar: (context) => const HomeScreen(), // Will navigate to calendar tab
+            AppRoutes.prayerTimes: (context) => const CalendarScreen(), // Prayer times & calendar
+            AppRoutes.ibadat: (context) => const QuranScreen(), // Default to Quran screen
+            AppRoutes.quran: (context) => const QuranScreen(),
+            AppRoutes.azkar: (context) => const AzkarScreen(),
+            AppRoutes.tasbih: (context) => const TasbihScreen(),
+            AppRoutes.calendar: (context) => const CalendarScreen(),
             AppRoutes.worldly: (context) => const WorldlyScreen(),
             AppRoutes.reports: (context) => const ReportsScreen(),
           },

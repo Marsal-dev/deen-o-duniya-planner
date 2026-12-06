@@ -466,7 +466,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
       child: Scaffold(
         appBar: AppBar(
           title: Text(_currentSurah > 0
-              ? '${quran_models.QuranService.getSurahName(_currentSurah)} ($_currentSurah:$_currentAyah)'
+              ? '${QuranService.getSurahName(_currentSurah)} ($_currentSurah:$_currentAyah)'
               : '${l10n.juz} $_currentPage'),
           actions: [
             IconButton(
